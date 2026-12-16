@@ -30,13 +30,13 @@ export function WorkerDetailPage() {
   if (!worker) {
     return (
       <section className="mx-auto flex max-w-3xl flex-col items-center justify-center px-4 py-24 text-center">
-        <h1 className="text-2xl font-semibold text-[#252B29]">{t.workers.notFoundTitle}</h1>
-        <p className="mt-3 text-sm text-[#777D78]">{t.workers.notFoundDesc}</p>
+        <h1 className="text-2xl font-semibold text-[#1B3660]">{t.workers.notFoundTitle}</h1>
+        <p className="mt-3 text-sm text-[#64748B]">{t.workers.notFoundDesc}</p>
         <Link
           to="/workers"
           className="btn-green-outline mt-8 inline-flex h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold"
         >
-          <BackArrow className="h-4 w-4 text-[#174C3C]" />
+          <BackArrow className="h-4 w-4 text-[#0B1A30]" />
           <span>{t.workers.backToList}</span>
         </Link>
       </section>
@@ -64,9 +64,9 @@ export function WorkerDetailPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/workers"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#174C3C]/12 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#5E665F] transition-colors hover:border-[#174C3C]/60 hover:text-[#252B29]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#0B1A30]/12 bg-[#FFFFFF] px-4 py-2 text-xs font-semibold text-[#475569] transition-colors hover:border-[#0B1A30]/60 hover:text-[#1B3660]"
           >
-            <BackArrow className="h-4 w-4 text-[#C5A46D]" />
+            <BackArrow className="h-4 w-4 text-[#1CAADD]" />
             <span>{t.workers.backToList}</span>
           </Link>
 
@@ -74,7 +74,7 @@ export function WorkerDetailPage() {
           <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Large Image — sticky on desktop so no dead empty column */}
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#174C3C]/12 bg-[#FFFFFF] p-2 lg:sticky lg:top-24">
+              <div className="overflow-hidden rounded-2xl border border-[#0B1A30]/12 bg-[#FFFFFF] p-2 lg:sticky lg:top-24">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
                   <img
                     src={worker.image}
@@ -93,58 +93,58 @@ export function WorkerDetailPage() {
             <div className="flex flex-col gap-6 lg:col-span-7">
               <div className="surface-card rounded-2xl p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="rounded-full border border-[#174C3C]/40 bg-[#174C3C]/15 px-3.5 py-1 text-xs font-semibold text-[#174C3C]">
+                  <span className="rounded-full border border-[#0B1A30]/40 bg-[#0B1A30]/15 px-3.5 py-1 text-xs font-semibold text-[#0B1A30]">
                     {worker.specialtyLabel[lang]}
                   </span>
                   {isPreview && worker.isDemoProfile && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C5A46D]/45 bg-[#F7F5F0] px-3 py-1 text-xs font-medium text-[#8A6D3B]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1CAADD]/45 bg-[#F6F9FC] px-3 py-1 text-xs font-medium text-[#255190]">
                       <Info className="h-3.5 w-3.5" />
                       {t.workers.demoBadge}
                     </span>
                   )}
                 </div>
 
-                <h1 className="mt-4 text-2xl font-semibold text-[#252B29] sm:text-3xl">
+                <h1 className="mt-4 text-2xl font-semibold text-[#1B3660] sm:text-3xl">
                   {worker.name[lang]}
                 </h1>
-                <p className="mt-1 text-sm font-medium text-[#777D78]">{worker.code}</p>
+                <p className="mt-1 text-sm font-medium text-[#64748B]">{worker.code}</p>
 
                 {/* Specs Grid */}
-                <h2 className="mt-8 text-sm font-semibold text-[#252B29]">{t.workers.detailSpecs}</h2>
+                <h2 className="mt-8 text-sm font-semibold text-[#1B3660]">{t.workers.detailSpecs}</h2>
                 <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div className="rounded-2xl border border-[#174C3C]/10 bg-[#F7F5F0] p-4">
-                    <dt className="flex items-center gap-1.5 text-xs text-[#777D78]">
-                      <Flag className="h-3.5 w-3.5 text-[#174C3C]" />
+                  <div className="rounded-2xl border border-[#0B1A30]/10 bg-[#F6F9FC] p-4">
+                    <dt className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <Flag className="h-3.5 w-3.5 text-[#0B1A30]" />
                       {t.workers.nationalityLabel}
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#252B29]">{worker.nationality[lang]}</dd>
+                    <dd className="mt-1 text-sm font-semibold text-[#1B3660]">{worker.nationality[lang]}</dd>
                   </div>
-                  <div className="rounded-2xl border border-[#174C3C]/10 bg-[#F7F5F0] p-4">
-                    <dt className="flex items-center gap-1.5 text-xs text-[#777D78]">
-                      <Calendar className="h-3.5 w-3.5 text-[#174C3C]" />
+                  <div className="rounded-2xl border border-[#0B1A30]/10 bg-[#F6F9FC] p-4">
+                    <dt className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <Calendar className="h-3.5 w-3.5 text-[#0B1A30]" />
                       {t.workers.ageLabel}
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#252B29]">
+                    <dd className="mt-1 text-sm font-semibold text-[#1B3660]">
                       {t.workers.ageValue(worker.age)}
                     </dd>
                   </div>
-                  <div className="rounded-2xl border border-[#174C3C]/10 bg-[#F7F5F0] p-4">
-                    <dt className="flex items-center gap-1.5 text-xs text-[#777D78]">
-                      <Briefcase className="h-3.5 w-3.5 text-[#174C3C]" />
+                  <div className="rounded-2xl border border-[#0B1A30]/10 bg-[#F6F9FC] p-4">
+                    <dt className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <Briefcase className="h-3.5 w-3.5 text-[#0B1A30]" />
                       {t.workers.experienceLabel}
                     </dt>
-                    <dd className="mt-1 text-sm font-semibold text-[#252B29]">
+                    <dd className="mt-1 text-sm font-semibold text-[#1B3660]">
                       {t.workers.yearsLabel(worker.experienceYears)}
                     </dd>
                   </div>
-                  <div className="rounded-2xl border border-[#174C3C]/10 bg-[#F7F5F0] p-4">
-                    <dt className="flex items-center gap-1.5 text-xs text-[#777D78]">
-                      <Sparkles className="h-3.5 w-3.5 text-[#174C3C]" />
+                  <div className="rounded-2xl border border-[#0B1A30]/10 bg-[#F6F9FC] p-4">
+                    <dt className="flex items-center gap-1.5 text-xs text-[#64748B]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#0B1A30]" />
                       {t.workers.statusLabel}
                     </dt>
                     <dd
                       className={`mt-1 text-sm font-semibold ${
-                        isAvailable ? 'text-[#174C3C]' : 'text-[#9A3B34]'
+                        isAvailable ? 'text-[#0B1A30]' : 'text-[#9A3B34]'
                       }`}
                     >
                       {isAvailable ? t.workers.available : t.workers.unavailable}
@@ -154,15 +154,15 @@ export function WorkerDetailPage() {
 
                 {/* Languages */}
                 <div className="mt-6">
-                  <h2 className="flex items-center gap-2 text-sm font-semibold text-[#252B29]">
-                    <Globe2 className="h-4 w-4 text-[#174C3C]" />
+                  <h2 className="flex items-center gap-2 text-sm font-semibold text-[#1B3660]">
+                    <Globe2 className="h-4 w-4 text-[#0B1A30]" />
                     <span>{t.workers.languagesLabel}</span>
                   </h2>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {worker.languageLabels.map((l, idx) => (
                       <span
                         key={idx}
-                        className="rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0]/70 px-3.5 py-1.5 text-xs font-medium text-[#252B29]"
+                        className="rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC]/70 px-3.5 py-1.5 text-xs font-medium text-[#1B3660]"
                       >
                         {l[lang]}
                       </span>
@@ -172,12 +172,12 @@ export function WorkerDetailPage() {
 
                 {/* Skills */}
                 <div className="mt-6">
-                  <h2 className="text-sm font-semibold text-[#252B29]">{t.workers.skillsLabel}</h2>
+                  <h2 className="text-sm font-semibold text-[#1B3660]">{t.workers.skillsLabel}</h2>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {worker.skills.map((skill, idx) => (
                       <span
                         key={idx}
-                        className="rounded-xl border border-[#174C3C]/20 bg-[#EAF0EB] px-3.5 py-1.5 text-xs font-medium text-[#174C3C]"
+                        className="rounded-xl border border-[#0B1A30]/20 bg-[#EAF1FA] px-3.5 py-1.5 text-xs font-medium text-[#0B1A30]"
                       >
                         {skill[lang]}
                       </span>
@@ -187,8 +187,8 @@ export function WorkerDetailPage() {
 
                 {/* Summary */}
                 <div className="mt-6">
-                  <h2 className="text-sm font-semibold text-[#252B29]">{t.workers.detailOverview}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#777D78]">
+                  <h2 className="text-sm font-semibold text-[#1B3660]">{t.workers.detailOverview}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#64748B]">
                     {worker.summary[lang]}
                   </p>
                 </div>
@@ -199,22 +199,22 @@ export function WorkerDetailPage() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#174C3C] px-6 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#123A2D]"
+                    className="pressable inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B1A30] px-6 text-sm font-semibold text-[#FFFFFF] transition-colors hover:bg-[#12284A]"
                   >
                     <MessageCircle className="h-4 w-4 text-[#FFFFFF]" strokeWidth={2} />
                     <span>{lang === 'ar' ? 'استفسر عبر واتساب' : 'Inquire via WhatsApp'}</span>
                   </a>
                   <Link
                     to="/contact"
-                    className="pressable inline-flex h-12 items-center justify-center rounded-lg border border-[#174C3C]/20 bg-transparent px-6 text-sm font-medium text-[#252B29] hover:border-[#174C3C]/60 hover:bg-[#FFFFFF]"
+                    className="pressable inline-flex h-12 items-center justify-center rounded-lg border border-[#0B1A30]/20 bg-transparent px-6 text-sm font-medium text-[#1B3660] hover:border-[#0B1A30]/60 hover:bg-[#FFFFFF]"
                   >
                     <span>{t.nav.cta}</span>
                   </Link>
                 </div>
 
                 {/* Privacy Note */}
-                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0]/60 p-3.5 text-xs text-[#777D78]">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#174C3C]" />
+                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC]/60 p-3.5 text-xs text-[#64748B]">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1A30]" />
                   <span>{t.workers.privacyNote}</span>
                 </div>
               </div>
@@ -225,7 +225,7 @@ export function WorkerDetailPage() {
           {related.length > 0 && (
             <div className="mt-16">
               <div className="purple-divider mb-12" />
-              <h2 className="text-xl font-semibold text-[#252B29] sm:text-2xl">{t.workers.relatedTitle}</h2>
+              <h2 className="text-xl font-semibold text-[#1B3660] sm:text-2xl">{t.workers.relatedTitle}</h2>
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {related.map((item) => (
                   <WorkerCard key={item.id} worker={item} />

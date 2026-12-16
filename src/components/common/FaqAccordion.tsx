@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -16,7 +16,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-[#174C3C]/10 border-y border-[#174C3C]/10">
+    <div className="divide-y divide-[#0B1A30]/10 border-y border-[#0B1A30]/10">
       {items.map((item) => {
         const isOpen = openId === item.id;
         return (
@@ -27,12 +27,12 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               aria-expanded={isOpen}
               className="pressable flex w-full items-center justify-between gap-4 py-5 text-start cursor-pointer"
             >
-              <span className="text-sm font-medium text-[#252B29] sm:text-base">
+              <span className="text-sm font-medium text-[#1B3660] sm:text-base">
                 {item.question[lang]}
               </span>
-              <span className="shrink-0 text-[#777D78]">
+              <span className="shrink-0 text-[#64748B]">
                 {isOpen ? (
-                  <Minus className="h-4 w-4 text-[#174C3C]" strokeWidth={1.5} />
+                  <Minus className="h-4 w-4 text-[#0B1A30]" strokeWidth={1.5} />
                 ) : (
                   <Plus className="h-4 w-4" strokeWidth={1.5} />
                 )}
@@ -49,7 +49,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                   transition={{ duration: 0.22, ease: ACCORDION_EASE }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-5 pe-8 text-sm leading-relaxed text-[#777D78]">
+                  <div className="pb-5 pe-8 text-sm leading-relaxed text-[#64748B]">
                     {item.answer[lang]}
                   </div>
                 </motion.div>

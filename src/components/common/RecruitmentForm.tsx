@@ -149,17 +149,17 @@ export function RecruitmentForm() {
   }
 
   const inputBase =
-    'w-full rounded-xl border bg-[#F7F5F0] px-4 py-3 text-sm text-[#252B29] placeholder-[#777D78] transition-colors focus:border-[#174C3C] focus:outline-none';
+    'w-full rounded-xl border bg-[#F6F9FC] px-4 py-3 text-sm text-[#1B3660] placeholder-[#64748B] transition-colors focus:border-[#0B1A30] focus:outline-none';
 
   return (
     <div className="surface-card rounded-2xl p-6 sm:p-8">
-      <h3 className="text-xl font-semibold text-[#252B29]">{t.form.title}</h3>
-      <p className="mt-1.5 text-sm text-[#777D78]">{t.form.subtitle}</p>
+      <h3 className="text-xl font-semibold text-[#1B3660]">{t.form.title}</h3>
+      <p className="mt-1.5 text-sm text-[#64748B]">{t.form.subtitle}</p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="req-name" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+            <label htmlFor="req-name" className="mb-1.5 block text-xs font-semibold text-[#475569]">
               {t.form.fullName} *
             </label>
             <input
@@ -171,7 +171,7 @@ export function RecruitmentForm() {
                 if (errors.fullName) setErrors((p) => ({ ...p, fullName: undefined }));
               }}
               placeholder={t.form.fullNamePlaceholder}
-              className={`${inputBase} ${errors.fullName ? 'border-rose-400/70' : 'border-[#174C3C]/12'}`}
+              className={`${inputBase} ${errors.fullName ? 'border-rose-400/70' : 'border-[#0B1A30]/12'}`}
               required
             />
             {errors.fullName && (
@@ -180,7 +180,7 @@ export function RecruitmentForm() {
           </div>
 
           <div>
-            <label htmlFor="req-phone" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+            <label htmlFor="req-phone" className="mb-1.5 block text-xs font-semibold text-[#475569]">
               {t.form.phone} *
             </label>
             <input
@@ -193,7 +193,7 @@ export function RecruitmentForm() {
                 if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
               }}
               placeholder={t.form.phonePlaceholder}
-              className={`${inputBase} text-left ${errors.phone ? 'border-rose-400/70' : 'border-[#174C3C]/12'}`}
+              className={`${inputBase} text-left ${errors.phone ? 'border-rose-400/70' : 'border-[#0B1A30]/12'}`}
               required
             />
             {errors.phone && (
@@ -204,7 +204,7 @@ export function RecruitmentForm() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="req-email" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+            <label htmlFor="req-email" className="mb-1.5 block text-xs font-semibold text-[#475569]">
               {t.form.email}
             </label>
             <input
@@ -217,7 +217,7 @@ export function RecruitmentForm() {
                 if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
               }}
               placeholder={t.form.emailPlaceholder}
-              className={`${inputBase} text-left ${errors.email ? 'border-rose-400/70' : 'border-[#174C3C]/12'}`}
+              className={`${inputBase} text-left ${errors.email ? 'border-rose-400/70' : 'border-[#0B1A30]/12'}`}
             />
             {errors.email && (
               <p className="mt-1 text-xs text-[#9A3B34]">{errors.email}</p>
@@ -225,7 +225,7 @@ export function RecruitmentForm() {
           </div>
 
           <div>
-            <label htmlFor="req-service" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+            <label htmlFor="req-service" className="mb-1.5 block text-xs font-semibold text-[#475569]">
               {t.form.serviceType} *
             </label>
             <select
@@ -235,14 +235,14 @@ export function RecruitmentForm() {
                 setServiceType(e.target.value);
                 if (errors.serviceType) setErrors((p) => ({ ...p, serviceType: undefined }));
               }}
-              className={`${inputBase} select-clean ${errors.serviceType ? 'border-rose-400/70' : 'border-[#174C3C]/12'}`}
+              className={`${inputBase} select-clean ${errors.serviceType ? 'border-rose-400/70' : 'border-[#0B1A30]/12'}`}
               required
             >
-              <option value="" className="bg-[#F7F5F0]">
+              <option value="" className="bg-[#F6F9FC]">
                 {t.form.selectService}
               </option>
               {services.map((service) => (
-                <option key={service.id} value={service.id} className="bg-[#F7F5F0]">
+                <option key={service.id} value={service.id} className="bg-[#F6F9FC]">
                   {service.title[lang]}
                 </option>
               ))}
@@ -254,7 +254,7 @@ export function RecruitmentForm() {
         </div>
 
         <div>
-          <label htmlFor="req-nat" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+          <label htmlFor="req-nat" className="mb-1.5 block text-xs font-semibold text-[#475569]">
             {t.form.preferredNationality}
           </label>
           <input
@@ -263,12 +263,12 @@ export function RecruitmentForm() {
             value={preferredNationality}
             onChange={(e) => setPreferredNationality(e.target.value)}
             placeholder={t.form.nationalityPlaceholder}
-            className={`${inputBase} border-[#174C3C]/12`}
+            className={`${inputBase} border-[#0B1A30]/12`}
           />
         </div>
 
         <div>
-          <label htmlFor="req-notes" className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+          <label htmlFor="req-notes" className="mb-1.5 block text-xs font-semibold text-[#475569]">
             {t.form.notes}
           </label>
           <textarea
@@ -277,7 +277,7 @@ export function RecruitmentForm() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder={t.form.notesPlaceholder}
-            className={`${inputBase} resize-none border-[#174C3C]/12`}
+            className={`${inputBase} resize-none border-[#0B1A30]/12`}
           />
         </div>
 
@@ -296,16 +296,16 @@ export function RecruitmentForm() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="rounded-xl border border-[#174C3C]/45 bg-[#174C3C]/10 p-4 text-sm"
+              className="rounded-xl border border-[#0B1A30]/45 bg-[#0B1A30]/10 p-4 text-sm"
             >
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#174C3C]" strokeWidth={1.5} />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0B1A30]" strokeWidth={1.5} />
                 <div className="w-full space-y-3">
                   <div>
-                    <p className="font-semibold text-[#252B29]">
+                    <p className="font-semibold text-[#1B3660]">
                       {t.form.readyTitle} (<span className="tabular">{preparedRequest.referenceId}</span>)
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#EAF0EB]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#EAF1FA]">
                       {lang === 'ar'
                         ? 'تم حفظ طلبك في قاعدة البيانات المحلية بنجاح. يمكنك أيضاً إرساله مباشرة عبر واتساب.'
                         : 'Your request has been saved to the local database. You can also send it directly via WhatsApp.'}
@@ -318,22 +318,22 @@ export function RecruitmentForm() {
                       rel="noopener noreferrer"
                       className="btn-green-outline inline-flex h-10 items-center justify-center gap-2 rounded-lg px-5 text-xs font-medium"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#174C3C]" strokeWidth={1.5} />
+                      <MessageCircle className="h-4 w-4 text-[#0B1A30]" strokeWidth={1.5} />
                       <span>{t.form.whatsappDirectBtn}</span>
                     </a>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="pressable inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#174C3C]/20 bg-[#F7F5F0]/70 px-4 text-xs font-medium text-[#252B29] hover:border-[#174C3C]/60 cursor-pointer"
+                      className="pressable inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#0B1A30]/20 bg-[#F6F9FC]/70 px-4 text-xs font-medium text-[#1B3660] hover:border-[#0B1A30]/60 cursor-pointer"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-3.5 w-3.5 text-[#174C3C]" strokeWidth={1.5} />
+                          <Check className="h-3.5 w-3.5 text-[#0B1A30]" strokeWidth={1.5} />
                           <span>{t.form.copiedBtn}</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3.5 w-3.5 text-[#174C3C]" strokeWidth={1.5} />
+                          <Copy className="h-3.5 w-3.5 text-[#0B1A30]" strokeWidth={1.5} />
                           <span>{t.form.copyBtn}</span>
                         </>
                       )}

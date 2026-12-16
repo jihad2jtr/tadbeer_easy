@@ -41,11 +41,11 @@ export function WorkerCard({ worker }: WorkerCardProps) {
           <div className="min-w-0">
             <Link
               to={`/workers/${worker.id}`}
-              className="block truncate text-base font-semibold text-[#252B29] transition-colors hover:text-[#174C3C]"
+              className="block truncate text-base font-semibold text-[#1B3660] transition-colors hover:text-[#0B1A30]"
             >
               {worker.name[lang]}
             </Link>
-            <p className="mt-0.5 text-xs text-[#777D78]">
+            <p className="mt-0.5 text-xs text-[#64748B]">
               {worker.specialtyLabel[lang]}
               {isPreview && worker.isDemoProfile ? ` · ${t.workers.demoBadge}` : ''}
             </p>
@@ -53,12 +53,12 @@ export function WorkerCard({ worker }: WorkerCardProps) {
 
           <span
             className={`inline-flex shrink-0 items-center gap-1.5 text-xs font-medium ${
-              isAvailable ? 'text-[#174C3C]' : 'text-[#777D78]'
+              isAvailable ? 'text-[#0B1A30]' : 'text-[#64748B]'
             }`}
           >
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                isAvailable ? 'bg-[#174C3C]' : 'bg-[#777D78]'
+                isAvailable ? 'bg-[#0B1A30]' : 'bg-[#64748B]'
               }`}
               aria-hidden="true"
             />
@@ -67,24 +67,24 @@ export function WorkerCard({ worker }: WorkerCardProps) {
         </div>
 
         {/* Clean hairline-divided specs */}
-        <dl className="mt-4 divide-y divide-[#174C3C]/10 border-y border-[#174C3C]/10 text-xs">
+        <dl className="mt-4 divide-y divide-[#0B1A30]/10 border-y border-[#0B1A30]/10 text-xs">
           <div className="flex items-center justify-between py-2">
-            <dt className="text-[#777D78]">{lang === 'ar' ? 'الرقم التعريفي' : 'ID'}</dt>
-            <dd className="tabular font-medium text-[#252B29]">{worker.code}</dd>
+            <dt className="text-[#64748B]">{lang === 'ar' ? 'الرقم التعريفي' : 'ID'}</dt>
+            <dd className="tabular font-medium text-[#1B3660]">{worker.code}</dd>
           </div>
           <div className="flex items-center justify-between py-2">
-            <dt className="text-[#777D78]">{t.workers.nationalityLabel}</dt>
-            <dd className="font-medium text-[#252B29]">{worker.nationality[lang]}</dd>
+            <dt className="text-[#64748B]">{t.workers.nationalityLabel}</dt>
+            <dd className="font-medium text-[#1B3660]">{worker.nationality[lang]}</dd>
           </div>
           <div className="flex items-center justify-between py-2">
-            <dt className="text-[#777D78]">{t.workers.ageLabel} / {t.workers.experienceLabel}</dt>
-            <dd className="tabular font-medium text-[#252B29]">
+            <dt className="text-[#64748B]">{t.workers.ageLabel} / {t.workers.experienceLabel}</dt>
+            <dd className="tabular font-medium text-[#1B3660]">
               {t.workers.ageValue(worker.age)} · {t.workers.yearsLabel(worker.experienceYears)}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2 py-2">
-            <dt className="shrink-0 text-[#777D78]">{t.workers.languagesLabel}</dt>
-            <dd className="truncate font-medium text-[#252B29]">
+            <dt className="shrink-0 text-[#64748B]">{t.workers.languagesLabel}</dt>
+            <dd className="truncate font-medium text-[#1B3660]">
               {worker.languageLabels.map((l) => l[lang]).join('، ')}
             </dd>
           </div>
@@ -94,7 +94,7 @@ export function WorkerCard({ worker }: WorkerCardProps) {
         <div className="mt-auto grid grid-cols-2 gap-2.5 pt-4">
           <Link
             to={`/workers/${worker.id}`}
-            className="pressable inline-flex h-10 items-center justify-center rounded-lg border border-[#174C3C]/15 px-3 text-xs font-medium text-[#252B29] hover:border-[#174C3C]/60 hover:bg-[#FFFFFF]"
+            className="pressable inline-flex h-10 items-center justify-center rounded-lg border border-[#0B1A30]/15 px-3 text-xs font-medium text-[#1B3660] hover:border-[#0B1A30]/60 hover:bg-[#FFFFFF]"
           >
             {t.workers.viewDetails}
           </Link>

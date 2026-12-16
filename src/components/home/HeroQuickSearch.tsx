@@ -24,7 +24,7 @@ export function HeroQuickSearch() {
   }
 
   const selectClass =
-    'select-clean h-11 w-full rounded-lg border border-[#174C3C]/12 text-sm text-[#252B29] transition-colors focus:border-[#174C3C] focus:outline-none';
+    'select-clean h-11 w-full rounded-lg border border-[#0B1A30]/12 text-sm text-[#1B3660] transition-colors focus:border-[#0B1A30] focus:outline-none';
 
   return (
     <form
@@ -33,7 +33,7 @@ export function HeroQuickSearch() {
       aria-label={isAr ? 'البحث السريع عن العاملات' : 'Quick worker search'}
     >
       <div>
-        <label htmlFor="qs-spec" className="mb-1.5 block text-xs font-medium text-[#777D78]">
+        <label htmlFor="qs-spec" className="mb-1.5 block text-xs font-medium text-[#64748B]">
           {isAr ? 'التخصص المطلوب' : 'Role / Specialty'}
         </label>
         <select
@@ -42,11 +42,11 @@ export function HeroQuickSearch() {
           onChange={(e) => setSpecialty(e.target.value)}
           className={selectClass}
         >
-          <option value="" className="bg-[#F7F5F0]">
+          <option value="" className="bg-[#F6F9FC]">
             {isAr ? 'جميع التخصصات' : 'All Specialties'}
           </option>
           {SPECIALTY_OPTIONS.map((opt) => (
-            <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+            <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
               {opt[lang]}
             </option>
           ))}
@@ -54,7 +54,7 @@ export function HeroQuickSearch() {
       </div>
 
       <div>
-        <label htmlFor="qs-nat" className="mb-1.5 block text-xs font-medium text-[#777D78]">
+        <label htmlFor="qs-nat" className="mb-1.5 block text-xs font-medium text-[#64748B]">
           {isAr ? 'الجنسية' : 'Nationality'}
         </label>
         <select
@@ -63,11 +63,11 @@ export function HeroQuickSearch() {
           onChange={(e) => setNationality(e.target.value)}
           className={selectClass}
         >
-          <option value="" className="bg-[#F7F5F0]">
+          <option value="" className="bg-[#F6F9FC]">
             {isAr ? 'جميع الجنسيات' : 'All Nationalities'}
           </option>
           {NATIONALITY_OPTIONS.map((opt) => (
-            <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+            <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
               {opt[lang]}
             </option>
           ))}
@@ -75,7 +75,7 @@ export function HeroQuickSearch() {
       </div>
 
       <div>
-        <label htmlFor="qs-status" className="mb-1.5 block text-xs font-medium text-[#777D78]">
+        <label htmlFor="qs-status" className="mb-1.5 block text-xs font-medium text-[#64748B]">
           {isAr ? 'الحالة' : 'Availability'}
         </label>
         <select
@@ -84,13 +84,13 @@ export function HeroQuickSearch() {
           onChange={(e) => setAvailability(e.target.value)}
           className={selectClass}
         >
-          <option value="" className="bg-[#F7F5F0]">
+          <option value="" className="bg-[#F6F9FC]">
             {isAr ? 'الكل' : 'All'}
           </option>
-          <option value="available" className="bg-[#F7F5F0]">
+          <option value="available" className="bg-[#F6F9FC]">
             {isAr ? 'متاحة الآن' : 'Available Now'}
           </option>
-          <option value="unavailable" className="bg-[#F7F5F0]">
+          <option value="unavailable" className="bg-[#F6F9FC]">
             {isAr ? 'غير متاحة' : 'Unavailable'}
           </option>
         </select>

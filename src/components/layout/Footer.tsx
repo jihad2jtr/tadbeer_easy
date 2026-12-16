@@ -7,7 +7,7 @@ import { getGeneralContactUrl } from '../../utils/whatsapp';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const linkClass =
-  'link-underline text-[#D6DCD4] transition-colors duration-200 hover:text-white';
+  'link-underline text-[#EAF1FA]/68 transition-colors duration-200 hover:text-white';
 
 export function Footer() {
   const { t, lang } = useLanguage();
@@ -19,8 +19,8 @@ export function Footer() {
   );
 
   return (
-    <footer className="mt-24 bg-[#174C3C] text-[#E9EEE6]">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#C5A46D]/70 to-transparent" />
+    <footer className="mt-24 bg-[#07142A] text-[#EAF1FA]">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#1CAADD]/70 to-transparent" />
       <div className="mx-auto max-w-7xl px-4 pb-24 pt-16 sm:px-6 sm:pb-16 lg:px-8 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
@@ -28,18 +28,18 @@ export function Footer() {
             <Link to="/" className="inline-flex rounded-md">
               <BrandLogo markSize={44} inverted />
             </Link>
-            <p className="max-w-sm text-sm leading-[1.9] text-[#CFD8CE]">
+            <p className="max-w-sm text-sm leading-[1.9] text-[#EAF1FA]/65">
               {t.footer.aboutText}
             </p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-[#C5A46D]/45 px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#E4D2AF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C5A46D]" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#1CAADD]/40 bg-[#0B1A30] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-[#7FD3F0]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#37D07F]" />
               {t.brand.licenseBadge}
             </p>
           </div>
 
           {/* Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A46D]">
+            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7FD3F0]">
               {t.footer.quickLinks}
             </h3>
             <ul className="space-y-3 text-sm">
@@ -53,10 +53,10 @@ export function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A46D]">
+            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7FD3F0]">
               {t.footer.contactTitle}
             </h3>
-            <ul className="space-y-3 text-sm text-[#D6DCD4]">
+            <ul className="space-y-3 text-sm text-[#EAF1FA]/68">
               <li className="leading-relaxed">{settings.address[lang]}</li>
               <li>
                 <a href={`tel:${settings.phoneDisplay}`} dir="ltr" className="tabular inline-block transition-colors hover:text-white">
@@ -68,7 +68,7 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#E4D2AF] transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 text-[#7FD3F0] transition-colors hover:text-white"
                 >
                   {t.sections.contact.whatsappAction}
                 </a>
@@ -79,7 +79,7 @@ export function Footer() {
           {/* Legal & Social */}
           <div className="space-y-8 lg:col-span-2">
             <div>
-              <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A46D]">
+              <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7FD3F0]">
                 {t.footer.legalLinks}
               </h3>
               <ul className="space-y-3 text-sm">
@@ -90,10 +90,10 @@ export function Footer() {
 
             {hasSocialLinks && (
               <div>
-                <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A46D]">
+                <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7FD3F0]">
                   {t.footer.socialTitle}
                 </h3>
-                <div className="flex flex-wrap gap-4 text-sm text-[#D6DCD4]">
+                <div className="flex flex-wrap gap-4 text-sm text-[#EAF1FA]/68">
                   {settings.instagram && (
                     <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                       Instagram
@@ -120,7 +120,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-[#F7F5F0]/12 pt-7 text-center text-xs text-[#B9C4B7]">
+        <div className="mt-14 border-t border-white/10 pt-7 text-center text-xs text-[#EAF1FA]/52">
           <p>{t.footer.copyright(CURRENT_YEAR)}</p>
         </div>
       </div>

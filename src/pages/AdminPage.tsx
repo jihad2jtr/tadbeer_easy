@@ -290,13 +290,13 @@ export function AdminPage() {
   }
 
   const inputClass =
-    'w-full rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0] px-3.5 py-2.5 text-sm text-[#252B29] placeholder-[#777D78] focus:border-[#174C3C] focus:outline-none';
+    'w-full rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC] px-3.5 py-2.5 text-sm text-[#1B3660] placeholder-[#64748B] focus:border-[#0B1A30] focus:outline-none';
 
   const statusLabels: Record<RequestStatus, { ar: string; en: string; cls: string }> = {
     new: {
       ar: 'جديد',
       en: 'New',
-      cls: 'border-[#174C3C]/45 bg-[#EAF0EB] text-[#174C3C]',
+      cls: 'border-[#0B1A30]/45 bg-[#EAF1FA] text-[#0B1A30]',
     },
     contacted: {
       ar: 'تم التواصل',
@@ -306,7 +306,7 @@ export function AdminPage() {
     closed: {
       ar: 'مغلق',
       en: 'Closed',
-      cls: 'border-[#174C3C]/45 bg-[#174C3C]/15 text-[#174C3C]',
+      cls: 'border-[#0B1A30]/45 bg-[#0B1A30]/15 text-[#0B1A30]',
     },
   };
 
@@ -323,11 +323,11 @@ export function AdminPage() {
           {/* Header */}
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#174C3C]/40 bg-[#174C3C]/10 px-3.5 py-1 text-xs font-semibold text-[#174C3C]">
-                <Database className="h-3.5 w-3.5 text-[#174C3C]" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1A30]/40 bg-[#0B1A30]/10 px-3.5 py-1 text-xs font-semibold text-[#0B1A30]">
+                <Database className="h-3.5 w-3.5 text-[#0B1A30]" />
                 <span>{isAr ? 'قاعدة بيانات محلية (localStorage)' : 'Local Database (localStorage)'}</span>
               </div>
-              <h1 className="mt-3 text-2xl font-semibold text-[#252B29] sm:text-3xl">
+              <h1 className="mt-3 text-2xl font-semibold text-[#1B3660] sm:text-3xl">
                 {isAr ? 'لوحة الإدارة المحلية' : 'Local Admin Dashboard'}
               </h1>
             </div>
@@ -336,17 +336,17 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={handleExport}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#174C3C]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#252B29] hover:border-[#174C3C]/60 cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#0B1A30]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#1B3660] hover:border-[#0B1A30]/60 cursor-pointer"
               >
-                <Download className="h-4 w-4 text-[#C5A46D]" />
+                <Download className="h-4 w-4 text-[#1CAADD]" />
                 <span>{isAr ? 'تصدير JSON' : 'Export JSON'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => importRef.current?.click()}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#174C3C]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#252B29] hover:border-[#174C3C]/60 cursor-pointer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#0B1A30]/20 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#1B3660] hover:border-[#0B1A30]/60 cursor-pointer"
               >
-                <Upload className="h-4 w-4 text-[#174C3C]" />
+                <Upload className="h-4 w-4 text-[#0B1A30]" />
                 <span>{isAr ? 'استيراد JSON' : 'Import JSON'}</span>
               </button>
               <input ref={importRef} type="file" accept="application/json" onChange={handleImport} className="hidden" />
@@ -354,8 +354,8 @@ export function AdminPage() {
           </div>
 
           {/* Local Storage Notice */}
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#174C3C]/35 bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#5E665F]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#174C3C]" />
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#0B1A30]/35 bg-[#FFFFFF] p-4 text-xs leading-relaxed text-[#475569]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1A30]" />
             <p>
               {isAr
                 ? 'جميع التغييرات والطلبات تُحفظ فعلياً في قاعدة البيانات المحلية داخل هذا المتصفح (localStorage) وتنعكس فوراً على كامل الموقع دون الحاجة لأي خادم. لنقل البيانات إلى جهاز آخر استخدم زر التصدير والاستيراد JSON.'
@@ -365,8 +365,8 @@ export function AdminPage() {
 
           {/* Toast */}
           {toast && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#174C3C]/30 bg-[#EAF0EB] px-4 py-3 text-sm font-medium text-[#174C3C]">
-              <CheckCircle2 className="h-4 w-4 text-[#174C3C]" />
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#0B1A30]/30 bg-[#EAF1FA] px-4 py-3 text-sm font-medium text-[#0B1A30]">
+              <CheckCircle2 className="h-4 w-4 text-[#0B1A30]" />
               <span>{toast}</span>
             </div>
           )}
@@ -374,29 +374,29 @@ export function AdminPage() {
           {/* Stats */}
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="surface-card rounded-xl p-4">
-              <p className="text-xs text-[#777D78]">{isAr ? 'إجمالي العاملات' : 'Total Workers'}</p>
-              <p className="tabular mt-1 text-2xl font-semibold text-[#252B29]">{workers.length}</p>
+              <p className="text-xs text-[#64748B]">{isAr ? 'إجمالي العاملات' : 'Total Workers'}</p>
+              <p className="tabular mt-1 text-2xl font-semibold text-[#1B3660]">{workers.length}</p>
             </div>
             <div className="surface-card rounded-xl p-4">
-              <p className="text-xs text-[#777D78]">{isAr ? 'متاحة حالياً' : 'Available'}</p>
-              <p className="tabular mt-1 text-2xl font-semibold text-[#174C3C]">
+              <p className="text-xs text-[#64748B]">{isAr ? 'متاحة حالياً' : 'Available'}</p>
+              <p className="tabular mt-1 text-2xl font-semibold text-[#0B1A30]">
                 {workers.filter((w) => w.availability === 'available').length}
               </p>
             </div>
             <div className="surface-card rounded-xl p-4">
-              <p className="text-xs text-[#777D78]">{isAr ? 'الطلبات المحفوظة' : 'Saved Requests'}</p>
-              <p className="tabular mt-1 text-2xl font-semibold text-[#174C3C]">{requests.length}</p>
+              <p className="text-xs text-[#64748B]">{isAr ? 'الطلبات المحفوظة' : 'Saved Requests'}</p>
+              <p className="tabular mt-1 text-2xl font-semibold text-[#0B1A30]">{requests.length}</p>
             </div>
             <div className="surface-card rounded-xl p-4">
-              <p className="text-xs text-[#777D78]">{isAr ? 'طلبات جديدة' : 'New Requests'}</p>
-              <p className="tabular mt-1 text-2xl font-semibold text-[#252B29]">
+              <p className="text-xs text-[#64748B]">{isAr ? 'طلبات جديدة' : 'New Requests'}</p>
+              <p className="tabular mt-1 text-2xl font-semibold text-[#1B3660]">
                 {requests.filter((r) => r.status === 'new').length}
               </p>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#174C3C]/12 pb-3">
+          <div className="mt-8 flex flex-wrap gap-2 border-b border-[#0B1A30]/12 pb-3">
             {[
               { key: 'workers' as const, icon: Users, label: isAr ? 'إدارة العاملات' : 'Workers' },
               { key: 'requests' as const, icon: Inbox, label: isAr ? `الطلبات (${requests.length})` : `Requests (${requests.length})` },
@@ -414,8 +414,8 @@ export function AdminPage() {
                   }}
                   className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'border border-[#174C3C]/60 bg-[#174C3C]/20 text-[#252B29]'
-                      : 'border border-[#174C3C]/12 bg-[#EAF0EB]/50 text-[#777D78] hover:text-[#252B29]'
+                      ? 'border border-[#0B1A30]/60 bg-[#0B1A30]/20 text-[#1B3660]'
+                      : 'border border-[#0B1A30]/12 bg-[#EAF1FA]/50 text-[#64748B] hover:text-[#1B3660]'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -429,7 +429,7 @@ export function AdminPage() {
           {tab === 'workers' && (
             <div className="mt-6">
               <div className="mb-4 flex items-center justify-between gap-4">
-                <h2 className="text-lg font-semibold text-[#252B29]">
+                <h2 className="text-lg font-semibold text-[#1B3660]">
                   {isAr ? 'قائمة العاملات المسجلة محلياً' : 'Locally Stored Workers'}
                 </h2>
                 <button
@@ -451,26 +451,26 @@ export function AdminPage() {
                         <img
                           src={w.image}
                           alt={w.name[lang]}
-                          className="h-16 w-16 shrink-0 rounded-xl border border-[#174C3C]/12 object-cover object-top"
+                          className="h-16 w-16 shrink-0 rounded-xl border border-[#0B1A30]/12 object-cover object-top"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-[#252B29]">{w.name[lang]}</p>
-                          <p className="text-xs text-[#777D78]">
+                          <p className="truncate text-sm font-semibold text-[#1B3660]">{w.name[lang]}</p>
+                          <p className="text-xs text-[#64748B]">
                             {w.code} · {w.specialtyLabel[lang]}
                           </p>
-                          <p className="mt-0.5 text-xs text-[#777D78]">
+                          <p className="mt-0.5 text-xs text-[#64748B]">
                             {w.nationality[lang]} · {w.experienceYears} {isAr ? 'سنوات' : 'yrs'}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#174C3C]/12 pt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#0B1A30]/12 pt-3">
                         <button
                           type="button"
                           onClick={() => toggleWorkerStatus(w.id)}
                           className={`rounded-full border px-3 py-1 text-[11px] font-semibold cursor-pointer ${
                             isAvailable
-                              ? 'border-[#174C3C]/50 bg-[#174C3C]/15 text-[#174C3C]'
+                              ? 'border-[#0B1A30]/50 bg-[#0B1A30]/15 text-[#0B1A30]'
                               : 'border-rose-400/45 bg-rose-500/15 text-[#9A3B34]'
                           }`}
                         >
@@ -483,7 +483,7 @@ export function AdminPage() {
                           <button
                             type="button"
                             onClick={() => openEditWorker(w)}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#174C3C]/12 bg-[#F7F5F0] text-[#C5A46D] hover:border-[#174C3C] cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1A30]/12 bg-[#F6F9FC] text-[#1CAADD] hover:border-[#0B1A30] cursor-pointer"
                             aria-label="Edit"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
@@ -494,7 +494,7 @@ export function AdminPage() {
                               deleteWorker(w.id);
                               showToast(isAr ? 'تم حذف العاملة.' : 'Worker deleted.');
                             }}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#174C3C]/12 bg-[#F7F5F0] text-[#B0453D] hover:border-rose-400 cursor-pointer"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1A30]/12 bg-[#F6F9FC] text-[#B0453D] hover:border-rose-400 cursor-pointer"
                             aria-label="Delete"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -512,7 +512,7 @@ export function AdminPage() {
           {tab === 'requests' && (
             <div className="mt-6 space-y-4">
               {requests.length === 0 ? (
-                <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#777D78]">
+                <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#64748B]">
                   {isAr
                     ? 'لا توجد طلبات محفوظة بعد. أي طلب يُرسل من نموذج "اتصل بنا" سيظهر هنا تلقائياً.'
                     : 'No saved requests yet. Submissions from the Contact form will appear here automatically.'}
@@ -522,34 +522,34 @@ export function AdminPage() {
                   <div key={req.id} className="surface-card flex flex-col gap-4 rounded-2xl p-5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1.5 text-sm">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-[#252B29]">{req.referenceId}</span>
+                        <span className="font-semibold text-[#1B3660]">{req.referenceId}</span>
                         <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusLabels[req.status].cls}`}>
                           {statusLabels[req.status][lang]}
                         </span>
-                        <span className="text-xs text-[#777D78]">
+                        <span className="text-xs text-[#64748B]">
                           {new Date(req.createdAt).toLocaleString(isAr ? 'ar-AE' : 'en-AE')}
                         </span>
                       </div>
-                      <p className="text-[#252B29] font-semibold">{req.fullName}</p>
-                      <p className="text-xs text-[#777D78]" dir="ltr">{req.phone} {req.email ? `· ${req.email}` : ''}</p>
-                      <p className="text-xs text-[#174C3C]">{req.serviceLabel}</p>
+                      <p className="text-[#1B3660] font-semibold">{req.fullName}</p>
+                      <p className="text-xs text-[#64748B]" dir="ltr">{req.phone} {req.email ? `· ${req.email}` : ''}</p>
+                      <p className="text-xs text-[#0B1A30]">{req.serviceLabel}</p>
                       {req.preferredNationality && (
-                        <p className="text-xs text-[#777D78]">
+                        <p className="text-xs text-[#64748B]">
                           {isAr ? 'الجنسية المفضلة: ' : 'Preferred Nationality: '}{req.preferredNationality}
                         </p>
                       )}
-                      {req.notes && <p className="text-xs text-[#5E665F]">{req.notes}</p>}
+                      {req.notes && <p className="text-xs text-[#475569]">{req.notes}</p>}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
                       <select
                         value={req.status}
                         onChange={(e) => updateRequestStatus(req.id, e.target.value as RequestStatus)}
-                        className="h-9 rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0] px-3 text-xs text-[#252B29] focus:border-[#174C3C] focus:outline-none"
+                        className="h-9 rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC] px-3 text-xs text-[#1B3660] focus:border-[#0B1A30] focus:outline-none"
                       >
-                        <option value="new" className="bg-[#F7F5F0]">{isAr ? 'جديد' : 'New'}</option>
-                        <option value="contacted" className="bg-[#F7F5F0]">{isAr ? 'تم التواصل' : 'Contacted'}</option>
-                        <option value="closed" className="bg-[#F7F5F0]">{isAr ? 'مغلق' : 'Closed'}</option>
+                        <option value="new" className="bg-[#F6F9FC]">{isAr ? 'جديد' : 'New'}</option>
+                        <option value="contacted" className="bg-[#F6F9FC]">{isAr ? 'تم التواصل' : 'Contacted'}</option>
+                        <option value="closed" className="bg-[#F6F9FC]">{isAr ? 'مغلق' : 'Closed'}</option>
                       </select>
 
                       <a
@@ -563,7 +563,7 @@ export function AdminPage() {
                         rel="noopener noreferrer"
                         className="btn-green-outline inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs font-semibold"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#174C3C]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#0B1A30]" />
                         <span>WhatsApp</span>
                       </a>
 
@@ -573,7 +573,7 @@ export function AdminPage() {
                           deleteRequest(req.id);
                           showToast(isAr ? 'تم حذف الطلب.' : 'Request deleted.');
                         }}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0] text-[#B0453D] hover:border-rose-400 cursor-pointer"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC] text-[#B0453D] hover:border-rose-400 cursor-pointer"
                         aria-label="Delete request"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -589,11 +589,11 @@ export function AdminPage() {
           {tab === 'settings' && (
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <form onSubmit={handleSaveSettings} className="surface-card space-y-4 rounded-2xl p-6 lg:col-span-8">
-                <h2 className="text-lg font-semibold text-[#252B29]">
+                <h2 className="text-lg font-semibold text-[#1B3660]">
                   {isAr ? 'تحديث بيانات المكتب (تظهر فوراً في كامل الموقع)' : 'Update Office Details (Live Across Site)'}
                 </h2>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'رقم الهاتف وواتساب' : 'Phone & WhatsApp Number'}
                   </label>
                   <input
@@ -605,7 +605,7 @@ export function AdminPage() {
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                    <label className="mb-1 block text-xs font-semibold text-[#475569]">
                       {isAr ? 'العنوان (عربي)' : 'Address (AR)'}
                     </label>
                     <input
@@ -617,7 +617,7 @@ export function AdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                    <label className="mb-1 block text-xs font-semibold text-[#475569]">
                       {isAr ? 'العنوان (إنجليزي)' : 'Address (EN)'}
                     </label>
                     <input
@@ -631,7 +631,7 @@ export function AdminPage() {
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                    <label className="mb-1 block text-xs font-semibold text-[#475569]">
                       {isAr ? 'ساعات العمل (عربي)' : 'Working Hours (AR)'}
                     </label>
                     <input
@@ -646,7 +646,7 @@ export function AdminPage() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                    <label className="mb-1 block text-xs font-semibold text-[#475569]">
                       {isAr ? 'ساعات العمل (إنجليزي)' : 'Working Hours (EN)'}
                     </label>
                     <input
@@ -671,10 +671,10 @@ export function AdminPage() {
 
               <div className="surface-card flex flex-col justify-between gap-4 rounded-2xl p-6 lg:col-span-4">
                 <div>
-                  <h3 className="text-base font-semibold text-[#252B29]">
+                  <h3 className="text-base font-semibold text-[#1B3660]">
                     {isAr ? 'إعادة ضبط قاعدة البيانات' : 'Reset Local Database'}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#777D78]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
                     {isAr
                       ? 'إعادة ضبط البيانات المحلية إلى الحالة الافتراضية. في الوضع الحقيقي تبدأ قائمة الملفات فارغة، وفي وضع المعاينة تظهر الملفات التوضيحية فقط.'
                       : 'Restore the local database to its defaults. Live mode starts with an empty roster; preview mode loads illustrative profiles only.'}
@@ -711,10 +711,10 @@ export function AdminPage() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#174C3C]/40 bg-[#F7F5F0] p-6 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#0B1A30]/40 bg-[#F6F9FC] p-6 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#174C3C]/12 pb-4">
-              <h2 className="text-lg font-semibold text-[#252B29]">
+            <div className="flex items-center justify-between border-b border-[#0B1A30]/12 pb-4">
+              <h2 className="text-lg font-semibold text-[#1B3660]">
                 {editingId
                   ? isAr ? 'تعديل بيانات العاملة' : 'Edit Worker Profile'
                   : isAr ? 'إضافة عاملة جديدة' : 'Add New Worker'}
@@ -722,7 +722,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#174C3C]/12 text-[#777D78] hover:text-[#252B29] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#0B1A30]/12 text-[#64748B] hover:text-[#1B3660] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -731,7 +731,7 @@ export function AdminPage() {
             <form onSubmit={handleSaveWorker} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'الرقم التعريفي *' : 'Worker Code *'}
                   </label>
                   <input
@@ -742,7 +742,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'الحالة' : 'Availability'}
                   </label>
                   <select
@@ -750,15 +750,15 @@ export function AdminPage() {
                     onChange={(e) => setForm((p) => ({ ...p, availability: e.target.value as WorkerAvailability }))}
                     className={inputClass}
                   >
-                    <option value="available" className="bg-[#F7F5F0]">{isAr ? 'متاحة' : 'Available'}</option>
-                    <option value="unavailable" className="bg-[#F7F5F0]">{isAr ? 'غير متاحة' : 'Unavailable'}</option>
+                    <option value="available" className="bg-[#F6F9FC]">{isAr ? 'متاحة' : 'Available'}</option>
+                    <option value="unavailable" className="bg-[#F6F9FC]">{isAr ? 'غير متاحة' : 'Unavailable'}</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'الاسم (عربي) *' : 'Name (Arabic) *'}
                   </label>
                   <input
@@ -768,7 +768,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'الاسم (إنجليزي)' : 'Name (English)'}
                   </label>
                   <input
@@ -781,7 +781,7 @@ export function AdminPage() {
 
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'الجنسية' : 'Nationality'}
                   </label>
                   <select
@@ -790,14 +790,14 @@ export function AdminPage() {
                     className={inputClass}
                   >
                     {NATIONALITY_OPTIONS.map((opt) => (
-                      <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+                      <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
                         {opt[lang]}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'التخصص' : 'Specialty'}
                   </label>
                   <select
@@ -806,14 +806,14 @@ export function AdminPage() {
                     className={inputClass}
                   >
                     {SPECIALTY_OPTIONS.map((opt) => (
-                      <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+                      <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
                         {opt[lang]}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'العمر' : 'Age'}
                   </label>
                   <input
@@ -826,7 +826,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'سنوات الخبرة' : 'Experience'}
                   </label>
                   <input
@@ -841,7 +841,7 @@ export function AdminPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#475569]">
                   {isAr ? 'اللغات' : 'Languages'}
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -854,8 +854,8 @@ export function AdminPage() {
                         onClick={() => toggleLangOption(opt.key)}
                         className={`rounded-lg border px-3 py-1 text-xs font-medium cursor-pointer ${
                           selected
-                            ? 'border-[#174C3C] bg-[#174C3C]/15 text-[#252B29]'
-                            : 'border-[#174C3C]/12 bg-[#FFFFFF] text-[#777D78]'
+                            ? 'border-[#0B1A30] bg-[#0B1A30]/15 text-[#1B3660]'
+                            : 'border-[#0B1A30]/12 bg-[#FFFFFF] text-[#64748B]'
                         }`}
                       >
                         {opt[lang]}
@@ -867,7 +867,7 @@ export function AdminPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'المهارات (مفصولة بفاصلة)' : 'Skills (AR, comma-separated)'}
                   </label>
                   <input
@@ -877,7 +877,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'المهارات (إنجليزي)' : 'Skills (EN, comma-separated)'}
                   </label>
                   <input
@@ -889,7 +889,7 @@ export function AdminPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold text-[#5E665F]">
+                <label className="mb-1.5 block text-xs font-semibold text-[#475569]">
                   {isAr ? 'الصورة الشخصية (اختر صورة جاهزة أو ارفع ملفاً)' : 'Portrait (Preset or Upload)'}
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
@@ -899,13 +899,13 @@ export function AdminPage() {
                       type="button"
                       onClick={() => setForm((p) => ({ ...p, image: src }))}
                       className={`overflow-hidden rounded-xl border-2 cursor-pointer ${
-                        form.image === src ? 'border-[#174C3C]' : 'border-transparent'
+                        form.image === src ? 'border-[#0B1A30]' : 'border-transparent'
                       }`}
                     >
                       <img src={src} alt="Preset" className="h-12 w-12 object-cover object-top" />
                     </button>
                   ))}
-                  <label className="inline-flex h-12 items-center gap-1.5 rounded-xl border border-dashed border-[#174C3C]/50 bg-[#FFFFFF] px-3 text-xs text-[#174C3C] cursor-pointer">
+                  <label className="inline-flex h-12 items-center gap-1.5 rounded-xl border border-dashed border-[#0B1A30]/50 bg-[#FFFFFF] px-3 text-xs text-[#0B1A30] cursor-pointer">
                     <Upload className="h-3.5 w-3.5" />
                     <span>{isAr ? 'رفع صورة' : 'Upload'}</span>
                     <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -915,7 +915,7 @@ export function AdminPage() {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'نبذة (عربي)' : 'Summary (AR)'}
                   </label>
                   <textarea
@@ -926,7 +926,7 @@ export function AdminPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-[#5E665F]">
+                  <label className="mb-1 block text-xs font-semibold text-[#475569]">
                     {isAr ? 'نبذة (إنجليزي)' : 'Summary (EN)'}
                   </label>
                   <textarea
@@ -938,11 +938,11 @@ export function AdminPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 border-t border-[#174C3C]/12 pt-4">
+              <div className="flex items-center justify-end gap-3 border-t border-[#0B1A30]/12 pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-10 rounded-xl border border-[#174C3C]/20 px-5 text-xs font-semibold text-[#777D78] hover:text-[#252B29] cursor-pointer"
+                  className="h-10 rounded-xl border border-[#0B1A30]/20 px-5 text-xs font-semibold text-[#64748B] hover:text-[#1B3660] cursor-pointer"
                 >
                   {isAr ? 'إلغاء' : 'Cancel'}
                 </button>

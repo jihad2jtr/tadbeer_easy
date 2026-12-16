@@ -1,4 +1,4 @@
-﻿import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Filter, Info, MessageCircle, RotateCcw, Search, SlidersHorizontal } from 'lucide-react';
 import { SectionHeading } from '../components/common/SectionHeading';
@@ -103,13 +103,13 @@ export function WorkersPage() {
   const canLoadMore = visibleCount < filteredWorkers.length;
 
   const selectClass =
-    'select-clean h-10 w-full rounded-xl border border-[#174C3C]/12 text-sm text-[#252B29] transition-colors focus:border-[#174C3C] focus:outline-none';
+    'select-clean h-10 w-full rounded-xl border border-[#0B1A30]/12 text-sm text-[#1B3660] transition-colors focus:border-[#0B1A30] focus:outline-none';
 
   return (
     <>
       <SeoHead title={t.seo.workersTitle} description={t.seo.workersDesc} />
 
-      <section className="relative overflow-hidden border-b border-[#174C3C]/20 bg-[#F7F5F0] py-14 sm:py-18">
+      <section className="relative overflow-hidden border-b border-[#0B1A30]/20 bg-[#F6F9FC] py-14 sm:py-18">
         <div
           className="ambient-purple absolute -top-20 end-1/4 h-[340px] w-[340px] rounded-full blur-3xl opacity-80"
           aria-hidden="true"
@@ -127,20 +127,20 @@ export function WorkersPage() {
           <div
             className={`mt-8 flex w-full items-start gap-3 rounded-xl border p-4 text-sm ${
               isPreview
-                ? 'border-[#174C3C]/35 bg-[#FFFFFF]'
-                : 'border-[#174C3C]/30 bg-[#174C3C]/[0.06]'
+                ? 'border-[#0B1A30]/35 bg-[#FFFFFF]'
+                : 'border-[#0B1A30]/30 bg-[#0B1A30]/[0.06]'
             }`}
           >
             <Info
               className={`mt-0.5 h-5 w-5 shrink-0 ${
-                isPreview ? 'text-[#174C3C]' : 'text-[#174C3C]'
+                isPreview ? 'text-[#0B1A30]' : 'text-[#0B1A30]'
               }`}
             />
             <div>
-              <p className="font-semibold text-[#252B29]">
+              <p className="font-semibold text-[#1B3660]">
                 {isPreview ? t.workers.demoNoticeTitle : t.workers.liveNoticeTitle}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#5E665F]">
+              <p className="mt-1 text-xs leading-relaxed text-[#475569]">
                 {isPreview ? t.workers.demoNoticeText : t.workers.liveNoticeText}
               </p>
             </div>
@@ -155,7 +155,7 @@ export function WorkersPage() {
           <div className="surface-card rounded-2xl p-4 sm:p-6">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777D78]" />
+                <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
                 <input
                   id="worker-search"
                   name="worker-search"
@@ -166,7 +166,7 @@ export function WorkersPage() {
                     setVisibleCount(PAGE_SIZE);
                   }}
                   placeholder={t.workers.searchPlaceholder}
-                  className="w-full rounded-xl border border-[#174C3C]/12 bg-[#F7F5F0]/85 py-3 pe-4 ps-10 text-sm text-[#252B29] placeholder-[#777D78] transition-colors focus:border-[#174C3C] focus:outline-none"
+                  className="w-full rounded-xl border border-[#0B1A30]/12 bg-[#F6F9FC]/85 py-3 pe-4 ps-10 text-sm text-[#1B3660] placeholder-[#64748B] transition-colors focus:border-[#0B1A30] focus:outline-none"
                 />
               </div>
 
@@ -174,16 +174,16 @@ export function WorkersPage() {
                 <button
                   type="button"
                   onClick={() => setMobileFiltersOpen((p) => !p)}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#174C3C]/35 bg-[#F7F5F0]/80 px-4 text-sm font-medium text-[#252B29] lg:hidden cursor-pointer"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#0B1A30]/35 bg-[#F6F9FC]/80 px-4 text-sm font-medium text-[#1B3660] lg:hidden cursor-pointer"
                 >
-                  <SlidersHorizontal className="h-4 w-4 text-[#C5A46D]" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#1CAADD]" />
                   <span>
                     {mobileFiltersOpen ? t.workers.hideFiltersMobile : t.workers.showFiltersMobile}
                   </span>
                 </button>
 
                 <div className="flex flex-1 items-center gap-2 sm:flex-none">
-                  <label htmlFor="sort-select" className="hidden text-xs text-[#777D78] sm:inline">
+                  <label htmlFor="sort-select" className="hidden text-xs text-[#64748B] sm:inline">
                     {t.workers.sortBy}:
                   </label>
                   <select
@@ -192,29 +192,29 @@ export function WorkersPage() {
                     onChange={(e) =>
                       setSortBy(e.target.value as 'default' | 'exp_high' | 'age_low' | 'available_first')
                     }
-                    className="select-clean h-11 rounded-xl border border-[#174C3C]/12 text-sm text-[#252B29] focus:border-[#174C3C] focus:outline-none"
+                    className="select-clean h-11 rounded-xl border border-[#0B1A30]/12 text-sm text-[#1B3660] focus:border-[#0B1A30] focus:outline-none"
                   >
-                    <option value="default" className="bg-[#F7F5F0]">{t.workers.sortDefault}</option>
-                    <option value="available_first" className="bg-[#F7F5F0]">{t.workers.sortAvailableFirst}</option>
-                    <option value="exp_high" className="bg-[#F7F5F0]">{t.workers.sortExpHigh}</option>
-                    <option value="age_low" className="bg-[#F7F5F0]">{t.workers.sortAgeLow}</option>
+                    <option value="default" className="bg-[#F6F9FC]">{t.workers.sortDefault}</option>
+                    <option value="available_first" className="bg-[#F6F9FC]">{t.workers.sortAvailableFirst}</option>
+                    <option value="exp_high" className="bg-[#F6F9FC]">{t.workers.sortExpHigh}</option>
+                    <option value="age_low" className="bg-[#F6F9FC]">{t.workers.sortAgeLow}</option>
                   </select>
                 </div>
               </div>
             </div>
 
             {/* Filter Grid */}
-            <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} mt-5 border-t border-[#174C3C]/12 pt-5 lg:block`}>
+            <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} mt-5 border-t border-[#0B1A30]/12 pt-5 lg:block`}>
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#5E665F]">
-                  <Filter className="h-3.5 w-3.5 text-[#174C3C]" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#475569]">
+                  <Filter className="h-3.5 w-3.5 text-[#0B1A30]" />
                   <span>{t.workers.filtersTitle}</span>
                 </div>
                 {hasActiveFilters && (
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A6D3B] transition-colors hover:text-[#252B29] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#255190] transition-colors hover:text-[#1B3660] cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>{t.workers.clearFilters}</span>
@@ -224,7 +224,7 @@ export function WorkersPage() {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
                 <div>
-                  <label htmlFor="f-nat" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-nat" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterNationality}
                   </label>
                   <select
@@ -236,9 +236,9 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.allOption}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.allOption}</option>
                     {NATIONALITY_OPTIONS.map((opt) => (
-                      <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+                      <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
                         {opt[lang]}
                       </option>
                     ))}
@@ -246,7 +246,7 @@ export function WorkersPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="f-spec" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-spec" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterSpecialty}
                   </label>
                   <select
@@ -258,9 +258,9 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.allOption}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.allOption}</option>
                     {SPECIALTY_OPTIONS.map((opt) => (
-                      <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+                      <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
                         {opt[lang]}
                       </option>
                     ))}
@@ -268,7 +268,7 @@ export function WorkersPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="f-lang" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-lang" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterLanguage}
                   </label>
                   <select
@@ -280,9 +280,9 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.allOption}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.allOption}</option>
                     {LANGUAGE_FILTER_OPTIONS.map((opt) => (
-                      <option key={opt.key} value={opt.key} className="bg-[#F7F5F0]">
+                      <option key={opt.key} value={opt.key} className="bg-[#F6F9FC]">
                         {opt[lang]}
                       </option>
                     ))}
@@ -290,7 +290,7 @@ export function WorkersPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="f-exp" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-exp" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterExperience}
                   </label>
                   <select
@@ -302,15 +302,15 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.expAny}</option>
-                    <option value="0-2" className="bg-[#F7F5F0]">{t.workers.exp0to2}</option>
-                    <option value="3-5" className="bg-[#F7F5F0]">{t.workers.exp3to5}</option>
-                    <option value="6+" className="bg-[#F7F5F0]">{t.workers.exp6plus}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.expAny}</option>
+                    <option value="0-2" className="bg-[#F6F9FC]">{t.workers.exp0to2}</option>
+                    <option value="3-5" className="bg-[#F6F9FC]">{t.workers.exp3to5}</option>
+                    <option value="6+" className="bg-[#F6F9FC]">{t.workers.exp6plus}</option>
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor="f-age" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-age" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterAge}
                   </label>
                   <select
@@ -322,15 +322,15 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.ageAny}</option>
-                    <option value="under30" className="bg-[#F7F5F0]">{t.workers.ageUnder30}</option>
-                    <option value="30-35" className="bg-[#F7F5F0]">{t.workers.age30to35}</option>
-                    <option value="over35" className="bg-[#F7F5F0]">{t.workers.ageOver35}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.ageAny}</option>
+                    <option value="under30" className="bg-[#F6F9FC]">{t.workers.ageUnder30}</option>
+                    <option value="30-35" className="bg-[#F6F9FC]">{t.workers.age30to35}</option>
+                    <option value="over35" className="bg-[#F6F9FC]">{t.workers.ageOver35}</option>
                   </select>
                 </div>
 
                 <div>
-                  <label htmlFor="f-status" className="mb-1 block text-[11px] font-medium text-[#777D78]">
+                  <label htmlFor="f-status" className="mb-1 block text-[11px] font-medium text-[#64748B]">
                     {t.workers.filterAvailability}
                   </label>
                   <select
@@ -342,9 +342,9 @@ export function WorkersPage() {
                     }}
                     className={selectClass}
                   >
-                    <option value="" className="bg-[#F7F5F0]">{t.workers.allOption}</option>
-                    <option value="available" className="bg-[#F7F5F0]">{t.workers.available}</option>
-                    <option value="unavailable" className="bg-[#F7F5F0]">{t.workers.unavailable}</option>
+                    <option value="" className="bg-[#F6F9FC]">{t.workers.allOption}</option>
+                    <option value="available" className="bg-[#F6F9FC]">{t.workers.available}</option>
+                    <option value="unavailable" className="bg-[#F6F9FC]">{t.workers.unavailable}</option>
                   </select>
                 </div>
               </div>
@@ -355,7 +355,7 @@ export function WorkersPage() {
           {/* Results Count */}
           {filteredWorkers.length > 0 && (
             <div className="mt-8 flex items-center justify-between gap-4">
-              <p className="text-sm text-[#777D78]">
+              <p className="text-sm text-[#64748B]">
                 {t.workers.resultsCount(visibleWorkers.length, filteredWorkers.length)}
               </p>
             </div>
@@ -384,13 +384,13 @@ export function WorkersPage() {
             </>
           ) : !hasAnyWorkers ? (
             <div className="surface-card mt-8 flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#174C3C]/35 bg-[#174C3C]/10">
-                <MessageCircle className="h-6 w-6 text-[#174C3C]" strokeWidth={1.5} />
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-[#0B1A30]/35 bg-[#0B1A30]/10">
+                <MessageCircle className="h-6 w-6 text-[#0B1A30]" strokeWidth={1.5} />
               </span>
-              <h3 className="mt-5 text-lg font-semibold text-[#252B29]">
+              <h3 className="mt-5 text-lg font-semibold text-[#1B3660]">
                 {t.workers.emptyCatalogTitle}
               </h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#777D78]">
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-[#64748B]">
                 {t.workers.emptyCatalogText}
               </p>
               <a
@@ -399,21 +399,21 @@ export function WorkersPage() {
                 rel="noopener noreferrer"
                 className="btn-green-outline mt-6 inline-flex h-10 items-center gap-2 rounded-xl px-5 text-xs font-semibold"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#174C3C]" strokeWidth={1.5} />
+                <MessageCircle className="h-3.5 w-3.5 text-[#0B1A30]" strokeWidth={1.5} />
                 <span>{t.workers.requestMatchBtn}</span>
               </a>
             </div>
           ) : (
             <div className="surface-card mt-8 flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center">
-              <Search className="h-10 w-10 text-[#174C3C]" />
-              <h3 className="mt-4 text-lg font-semibold text-[#252B29]">{t.workers.emptyTitle}</h3>
-              <p className="mt-2 max-w-md text-sm text-[#777D78]">{t.workers.emptySubtitle}</p>
+              <Search className="h-10 w-10 text-[#0B1A30]" />
+              <h3 className="mt-4 text-lg font-semibold text-[#1B3660]">{t.workers.emptyTitle}</h3>
+              <p className="mt-2 max-w-md text-sm text-[#64748B]">{t.workers.emptySubtitle}</p>
               <button
                 type="button"
                 onClick={resetFilters}
                 className="btn-green-outline mt-6 inline-flex h-10 items-center gap-2 rounded-xl px-5 text-xs font-semibold cursor-pointer"
               >
-                <RotateCcw className="h-3.5 w-3.5 text-[#174C3C]" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#0B1A30]" />
                 <span>{t.workers.clearFilters}</span>
               </button>
             </div>

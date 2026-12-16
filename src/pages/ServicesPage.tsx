@@ -1,4 +1,4 @@
-﻿import { MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { FaqAccordion } from '../components/common/FaqAccordion';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { SeoHead } from '../components/common/SeoHead';
@@ -17,7 +17,7 @@ export function ServicesPage() {
     <>
       <SeoHead title={t.seo.servicesTitle} description={t.seo.servicesDesc} />
 
-      <section className="relative overflow-hidden border-b border-[#174C3C]/20 bg-[#F7F5F0] py-14 sm:py-20">
+      <section className="relative overflow-hidden border-b border-[#0B1A30]/20 bg-[#F6F9FC] py-14 sm:py-20">
         <div
           className="ambient-purple absolute -top-24 start-1/3 h-[340px] w-[340px] rounded-full blur-3xl opacity-80"
           aria-hidden="true"
@@ -43,8 +43,8 @@ export function ServicesPage() {
 
           <div className="surface-card mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl p-8 text-center sm:flex-row sm:text-start">
             <div>
-              <h2 className="text-xl font-semibold text-[#252B29]">{t.about.ctaTitle}</h2>
-              <p className="mt-1.5 text-sm text-[#777D78]">{t.about.ctaDesc}</p>
+              <h2 className="text-xl font-semibold text-[#1B3660]">{t.about.ctaTitle}</h2>
+              <p className="mt-1.5 text-sm text-[#64748B]">{t.about.ctaDesc}</p>
             </div>
             <a
               href={whatsappUrl}
@@ -52,7 +52,7 @@ export function ServicesPage() {
               rel="noopener noreferrer"
               className="btn-green-outline inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl px-7 text-sm font-semibold"
             >
-              <MessageCircle className="h-4 w-4 text-[#174C3C]" />
+              <MessageCircle className="h-4 w-4 text-[#0B1A30]" />
               <span>{t.sections.contact.whatsappAction}</span>
             </a>
           </div>

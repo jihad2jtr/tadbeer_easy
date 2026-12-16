@@ -37,8 +37,8 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'border-[#174C3C]/12 bg-[#F7F5F0]/92 shadow-[0_10px_30px_-24px_rgba(23,76,60,0.45)] backdrop-blur-md'
-          : 'border-transparent bg-[#F7F5F0]'
+          ? 'border-white/10 bg-[#0B1A30]/95 shadow-[0_12px_30px_-20px_rgba(7,20,42,0.7)] backdrop-blur-md'
+          : 'border-white/10 bg-[#0B1A30]'
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-20 lg:px-8">
@@ -47,10 +47,10 @@ export function Header() {
           className="flex shrink-0 items-center rounded-md focus:outline-none"
           aria-label={lang === 'ar' ? 'تدبير إيزي — الصفحة الرئيسية' : 'Tadbeer Easy — Home'}
         >
-          <BrandLogo markSize={38} />
+          <BrandLogo markSize={38} inverted />
         </Link>
 
-        {/* Calm horizontal navigation with a champagne indicator */}
+        {/* Horizontal navigation with cyan active indicator */}
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Main Navigation">
           {navItems.map((item) => (
             <NavLink
@@ -60,8 +60,8 @@ export function Header() {
               className={({ isActive }) =>
                 `relative py-2 text-[13.5px] transition-colors duration-200 ${
                   isActive
-                    ? 'font-semibold text-[#174C3C]'
-                    : 'font-normal text-[#5F6660] hover:text-[#174C3C]'
+                    ? 'font-semibold text-white'
+                    : 'font-normal text-[#EAF1FA]/75 hover:text-white'
                 }`
               }
             >
@@ -76,7 +76,7 @@ export function Header() {
                           ? { duration: 0 }
                           : { duration: 0.28, ease: [0.23, 1, 0.32, 1] }
                       }
-                      className="absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full bg-[#C5A46D]"
+                      className="absolute inset-x-0 -bottom-[3px] h-[2px] rounded-full bg-[#1CAADD]"
                     />
                   )}
                 </>
@@ -89,7 +89,7 @@ export function Header() {
           <button
             type="button"
             onClick={toggleLanguage}
-            className="pressable h-9 rounded-md border border-[#174C3C]/15 px-3 text-[11px] font-semibold tracking-[0.08em] text-[#174C3C] hover:border-[#174C3C]/40 hover:bg-[#EAF0EB] cursor-pointer"
+            className="pressable h-9 rounded-md border border-white/15 px-3 text-[11px] font-semibold tracking-[0.08em] text-[#EAF1FA]/85 hover:border-[#1CAADD] hover:text-white cursor-pointer"
             aria-label={lang === 'ar' ? 'Switch language to English' : 'تبديل اللغة إلى العربية'}
           >
             {t.switchLabel}
@@ -99,7 +99,7 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-purple-solid hidden h-10 items-center rounded-md px-5 text-[13px] font-medium sm:inline-flex"
+            className="pressable hidden h-10 items-center rounded-md bg-[#17805A] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[#126848] sm:inline-flex"
           >
             {t.nav.cta}
           </a>
@@ -107,7 +107,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#174C3C]/15 text-[#174C3C] hover:bg-[#EAF0EB] lg:hidden cursor-pointer"
+            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-white hover:border-[#1CAADD] lg:hidden cursor-pointer"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
           >
@@ -129,9 +129,9 @@ export function Header() {
             animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: DRAWER_EASE }}
-            className="border-t border-[#174C3C]/10 bg-[#F7F5F0] px-5 pb-6 pt-2 lg:hidden"
+            className="border-t border-white/10 bg-[#0B1A30] px-5 pb-6 pt-2 lg:hidden"
           >
-            <nav className="flex flex-col divide-y divide-[#174C3C]/10" aria-label="Mobile Navigation">
+            <nav className="flex flex-col divide-y divide-white/10" aria-label="Mobile Navigation">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
@@ -140,7 +140,7 @@ export function Header() {
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `py-3.5 text-sm transition-colors duration-150 ${
-                      isActive ? 'font-semibold text-[#174C3C]' : 'text-[#5F6660] hover:text-[#174C3C]'
+                      isActive ? 'font-semibold text-[#7FD3F0]' : 'text-[#EAF1FA]/80 hover:text-white'
                     }`
                   }
                 >
@@ -152,7 +152,7 @@ export function Header() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-purple-solid mt-5 flex h-11 w-full items-center justify-center rounded-md text-sm font-medium"
+              className="pressable mt-5 flex h-11 w-full items-center justify-center rounded-md bg-[#17805A] text-sm font-medium text-white hover:bg-[#126848]"
             >
               {t.nav.cta}
             </a>

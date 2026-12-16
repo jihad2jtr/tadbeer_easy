@@ -1,29 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F7F5F0;
-  --color-emerald: #174C3C;
-  --color-sage: #648675;
-  --color-champagne: #C5A46D;
-  --color-ink: #252B29;
-  --color-muted: #777D78;
-  --color-mint: #EAF0EB;
+  --color-ivory: #F6F9FC;
+  --color-emerald: #0B1A30;
+  --color-sage: #3467A7;
+  --color-champagne: #1CAADD;
+  --color-ink: #1B3660;
+  --color-muted: #64748B;
+  --color-mint: #EAF1FA;
 }
 
 :root {
-  /* Core palette — warm, hospitality-inspired */
-  --bg-primary: #F7F5F0;
+  /* ezeehire.ae palette — navy, blue, cyan & trust green */
+  --bg-primary: #F6F9FC;
   --bg-secondary: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-tint: #EAF0EB;
-  --green-primary: #174C3C;
-  --green-secondary: #648675;
-  --gold: #C5A46D;
-  --text-main: #252B29;
-  --text-secondary: #777D78;
-  --hairline: rgba(23, 76, 60, 0.14);
-  --hairline-strong: rgba(23, 76, 60, 0.24);
-  --gold-hairline: rgba(197, 164, 109, 0.55);
+  --bg-tint: #EAF1FA;
+  --green-primary: #0B1A30;
+  --green-secondary: #3467A7;
+  --gold: #1CAADD;
+  --brand-blue: #3467A7;
+  --brand-blue-mid: #255190;
+  --brand-navy: #0B1A30;
+  --brand-navy-2: #12284A;
+  --brand-navy-3: #1B3660;
+  --brand-footer: #07142A;
+  --brand-cyan: #1CAADD;
+  --brand-cyan-lt: #7FD3F0;
+  --brand-cyan-pale: #E2F5FC;
+  --brand-green: #17805A;
+  --brand-green-hover: #126848;
+  --text-main: #1B3660;
+  --text-secondary: #64748B;
+  --hairline: #D4E5F2;
+  --hairline-strong: rgba(27, 54, 96, 0.22);
+  --gold-hairline: rgba(28, 170, 221, 0.48);
 
   /* Design-engineering easing & timing tokens */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -79,8 +90,8 @@ html[lang="ar"] h3 {
   background-color: var(--bg-card);
   border: 1px solid var(--hairline);
   box-shadow:
-    0 1px 2px rgba(23, 76, 60, 0.06),
-    0 20px 42px -26px rgba(23, 76, 60, 0.38);
+    0 1px 2px rgba(11, 26, 48, 0.05),
+    0 20px 42px -26px rgba(11, 26, 48, 0.22);
   transition:
     border-color var(--duration-ui) var(--ease-out),
     transform var(--duration-card) var(--ease-out),
@@ -97,8 +108,8 @@ html[lang="ar"] h3 {
   .glass-card:hover {
     border-color: var(--gold-hairline);
     box-shadow:
-      0 1px 2px rgba(23, 76, 60, 0.05),
-      0 22px 48px -26px rgba(23, 76, 60, 0.3);
+      0 1px 2px rgba(11, 26, 48, 0.06),
+      0 22px 48px -26px rgba(52, 103, 167, 0.28);
   }
 
   .card-lift:hover {
@@ -123,7 +134,7 @@ html[lang="ar"] h3 {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: var(--green-primary);
+  color: var(--brand-blue);
 }
 
 html[lang="en"] .eyebrow {
@@ -131,16 +142,16 @@ html[lang="en"] .eyebrow {
   letter-spacing: 0.22em;
 }
 
-/* Kept for compatibility: a quiet gold hairline divider */
+/* Kept for compatibility: a quiet cyan hairline divider */
 .purple-divider {
   height: 1px;
   background-color: var(--gold-hairline);
 }
 
-/* Primary button — deep emerald, no glow */
+/* Primary button — ezeehire blue */
 .btn-purple-solid {
-  background-color: var(--green-primary);
-  border: 1px solid var(--green-primary);
+  background-color: var(--brand-blue);
+  border: 1px solid var(--brand-blue);
   color: #FFFFFF;
   transition:
     background-color var(--duration-ui) var(--ease-out),
@@ -151,9 +162,9 @@ html[lang="en"] .eyebrow {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-purple-solid:hover {
-    background-color: #113A2E;
-    border-color: #113A2E;
-    box-shadow: 0 10px 24px -14px rgba(17, 58, 46, 0.7);
+    background-color: var(--brand-navy-3);
+    border-color: var(--brand-navy-3);
+    box-shadow: 0 10px 24px -14px rgba(11, 26, 48, 0.55);
   }
 }
 
@@ -161,11 +172,11 @@ html[lang="en"] .eyebrow {
   transform: scale(0.98);
 }
 
-/* Secondary button — emerald outline on warm white */
+/* Secondary button — blue outline on mist white */
 .btn-green-outline {
-  border: 1px solid rgba(23, 76, 60, 0.35);
-  background-color: transparent;
-  color: var(--green-primary);
+  border: 1px solid #D4E5F2;
+  background-color: #FFFFFF;
+  color: var(--brand-navy-3);
   transition:
     background-color var(--duration-ui) var(--ease-out),
     border-color var(--duration-ui) var(--ease-out),
@@ -176,7 +187,8 @@ html[lang="en"] .eyebrow {
 @media (hover: hover) and (pointer: fine) {
   .btn-green-outline:hover {
     background-color: var(--bg-tint);
-    border-color: var(--green-primary);
+    border-color: var(--brand-blue);
+    color: var(--brand-blue);
   }
 }
 
@@ -184,11 +196,11 @@ html[lang="en"] .eyebrow {
   transform: scale(0.98);
 }
 
-/* Gold outline — reserved for quiet, premium secondary actions */
+/* Cyan outline — reserved for secondary accents */
 .btn-gold-outline {
   border: 1px solid var(--gold-hairline);
   background-color: transparent;
-  color: #8A6D3B;
+  color: var(--brand-blue-mid);
   transition:
     background-color var(--duration-ui) var(--ease-out),
     border-color var(--duration-ui) var(--ease-out),
@@ -197,8 +209,8 @@ html[lang="en"] .eyebrow {
 
 @media (hover: hover) and (pointer: fine) {
   .btn-gold-outline:hover {
-    background-color: rgba(197, 164, 109, 0.12);
-    border-color: var(--gold);
+    background-color: var(--brand-cyan-pale);
+    border-color: var(--brand-cyan);
   }
 }
 
@@ -254,7 +266,7 @@ select.select-clean {
   -webkit-appearance: none;
   -moz-appearance: none;
   background-color: #FFFFFF;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777D78' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: 16px 16px;
   color: var(--text-main);
@@ -284,16 +296,16 @@ html[dir="ltr"] select.select-clean {
 }
 
 ::-webkit-scrollbar-track {
-  background: #EFECE5;
+  background: #EAF1FA;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CFC9BC;
+  background: #B8CCE0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--green-secondary);
+  background: var(--brand-blue);
 }
 
 :focus-visible {

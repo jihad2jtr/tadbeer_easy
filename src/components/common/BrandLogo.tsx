@@ -15,9 +15,9 @@ interface BrandMarkProps {
  * Drawn inline so it stays crisp at any size and needs no extra request.
  */
 export function BrandMark({ size = 36, className = '', inverted = false }: BrandMarkProps) {
-  const tile = inverted ? '#F7F5F0' : '#174C3C';
-  const doorway = inverted ? '#174C3C' : '#F7F5F0';
-  const check = inverted ? '#174C3C' : '#D8BE8C';
+  const tile = inverted ? '#12284A' : '#0B1A30';
+  const doorway = inverted ? '#FFFFFF' : '#F6F9FC';
+  const check = inverted ? '#1CAADD' : '#7FD3F0';
 
   return (
     <svg
@@ -36,7 +36,7 @@ export function BrandMark({ size = 36, className = '', inverted = false }: Brand
         width="46.5"
         height="46.5"
         rx="9.5"
-        stroke={inverted ? 'rgba(23,76,60,0.18)' : 'rgba(197,164,109,0.55)'}
+        stroke={inverted ? 'rgba(28,170,221,0.5)' : 'rgba(28,170,221,0.45)'}
         strokeWidth="1"
       />
       <path
@@ -85,7 +85,7 @@ export function BrandLogo({
       <span className="flex min-w-0 flex-col items-start">
         <span
           className={`text-[15px] font-semibold leading-none tracking-tight sm:text-[17px] ${
-            inverted ? 'text-[#F7F5F0]' : 'text-[#252B29]'
+            inverted ? 'text-white' : 'text-[#0B1A30]'
           }`}
         >
           {t.brand.name}
@@ -94,11 +94,11 @@ export function BrandLogo({
           className={`mt-1.5 text-[9px] leading-none ${
             subIsArabic
               ? inverted
-                ? 'text-[#D8DBD3]'
-                : 'text-[#777D78]'
+                ? 'text-[#EAF1FA]/75'
+                : 'text-[#64748B]'
               : inverted
-                ? 'uppercase tracking-[0.2em] text-[#C5A46D]'
-                : 'uppercase tracking-[0.2em] text-[#8A918B]'
+                ? 'uppercase tracking-[0.2em] text-[#7FD3F0]'
+                : 'uppercase tracking-[0.2em] text-[#3467A7]'
           }`}
         >
           {t.brand.sub}
@@ -106,7 +106,7 @@ export function BrandLogo({
         {showTagline && (
           <span
             className={`mt-1.5 text-[11px] leading-snug ${
-              inverted ? 'text-[#C9CFC8]' : 'text-[#777D78]'
+              inverted ? 'text-[#EAF1FA]/68' : 'text-[#64748B]'
             }`}
           >
             {SITE_CONFIG.brand.tagline[lang]}

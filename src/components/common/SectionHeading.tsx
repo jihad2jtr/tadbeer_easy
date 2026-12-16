@@ -1,4 +1,4 @@
-﻿interface SectionHeadingProps {
+interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
@@ -29,11 +29,11 @@ export function SectionHeading({
           {isCenter && <span className="gold-rule" />}
         </div>
       )}
-      <Heading className="max-w-3xl text-[1.65rem] leading-[1.35] tracking-tight text-[#252B29] sm:text-[2.1rem] lg:text-[2.4rem]">
+      <Heading className="max-w-3xl text-[1.65rem] leading-[1.35] tracking-tight text-[#1B3660] sm:text-[2.1rem] lg:text-[2.4rem]">
         {title}
       </Heading>
       {subtitle && (
-        <p className="max-w-2xl text-[13.5px] leading-[1.95] text-[#777D78] sm:text-[15px]">
+        <p className="max-w-2xl text-[13.5px] leading-[1.95] text-[#64748B] sm:text-[15px]">
           {subtitle}
         </p>
       )}

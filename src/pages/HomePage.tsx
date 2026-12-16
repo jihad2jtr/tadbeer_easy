@@ -98,7 +98,7 @@ export function HomePage() {
       <SeoHead title={t.seo.defaultTitle} description={t.seo.defaultDesc} />
 
       {/* HERO */}
-      <section className="relative bg-[#F7F5F0]">
+      <section className="relative bg-[#F6F9FC]">
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24 lg:pt-20">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <motion.div
@@ -112,11 +112,11 @@ export function HomePage() {
                 <p className="eyebrow">{t.hero.eyebrow}</p>
               </div>
 
-              <h1 className="mt-5 text-[1.95rem] leading-[1.28] text-[#252B29] sm:text-[2.5rem] sm:leading-[1.24] lg:text-[3rem] lg:leading-[1.2]">
+              <h1 className="mt-5 text-[1.95rem] leading-[1.28] text-[#1B3660] sm:text-[2.5rem] sm:leading-[1.24] lg:text-[3rem] lg:leading-[1.2]">
                 {t.hero.title}
               </h1>
 
-              <p className="mt-6 max-w-xl text-[15px] leading-[1.95] text-[#5E665F] sm:text-base">
+              <p className="mt-6 max-w-xl text-[15px] leading-[1.95] text-[#475569] sm:text-base">
                 {t.hero.description}
               </p>
 
@@ -138,8 +138,8 @@ export function HomePage() {
                 </a>
               </div>
 
-              <p className="mt-8 flex items-center gap-2.5 text-xs text-[#777D78]">
-                <ShieldCheck className="h-4 w-4 text-[#C5A46D]" strokeWidth={1.5} />
+              <p className="mt-8 flex items-center gap-2.5 text-xs text-[#64748B]">
+                <ShieldCheck className="h-4 w-4 text-[#1CAADD]" strokeWidth={1.5} />
                 <span>
                   {t.brand.licenseBadge} · {isAr ? 'دبي، القرهود' : 'Dubai, Al Garhoud'}
                 </span>
@@ -153,7 +153,7 @@ export function HomePage() {
               className="lg:col-span-7"
             >
               <div className="relative">
-                <div className="overflow-hidden rounded-2xl border border-[#C5A46D]/35 bg-[#FFFFFF] shadow-[0_30px_70px_-45px_rgba(23,76,60,0.55)]">
+                <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/35 bg-[#FFFFFF] shadow-[0_30px_70px_-45px_rgba(11,26,48,0.55)]">
                   <img
                     src={assetUrl('/images/hero-family.webp')}
                     alt={t.hero.imageAlt}
@@ -165,11 +165,11 @@ export function HomePage() {
                   />
                 </div>
 
-                <div className="absolute bottom-4 start-4 hidden max-w-[19rem] rounded-xl border border-[#C5A46D]/40 bg-[#F7F5F0]/95 p-4 shadow-[0_18px_40px_-28px_rgba(23,76,60,0.6)] backdrop-blur-sm sm:block">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] text-[#174C3C]">
+                <div className="absolute bottom-4 start-4 hidden max-w-[19rem] rounded-xl border border-[#1CAADD]/40 bg-[#F6F9FC]/95 p-4 shadow-[0_18px_40px_-28px_rgba(11,26,48,0.6)] backdrop-blur-sm sm:block">
+                  <p className="text-[11px] font-semibold tracking-[0.1em] text-[#0B1A30]">
                     {t.hero.cardLabel}
                   </p>
-                  <p className="mt-1 text-[11.5px] leading-[1.7] text-[#5E665F]">
+                  <p className="mt-1 text-[11.5px] leading-[1.7] text-[#475569]">
                     {t.hero.cardText}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section className="border-t border-[#174C3C]/10 bg-[#F7F5F0] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -209,7 +209,7 @@ export function HomePage() {
       </section>
 
       {/* FEATURED WORKERS */}
-      <section className="border-t border-[#174C3C]/10 bg-[#F7F5F0] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
@@ -238,10 +238,10 @@ export function HomePage() {
               </div>
             ) : (
               <div className="surface-card flex flex-col items-center rounded-2xl px-6 py-12 text-center">
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A46D]/40 bg-[#F7F5F0]">
-                  <MessageCircle className="h-6 w-6 text-[#174C3C]" strokeWidth={1.4} />
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#1CAADD]/40 bg-[#F6F9FC]">
+                  <MessageCircle className="h-6 w-6 text-[#0B1A30]" strokeWidth={1.4} />
                 </span>
-                <p className="mt-5 max-w-xl text-sm leading-[1.9] text-[#5E665F]">
+                <p className="mt-5 max-w-xl text-sm leading-[1.9] text-[#475569]">
                   {t.workers.emptyCatalogText}
                 </p>
                 <a
@@ -250,7 +250,7 @@ export function HomePage() {
                   rel="noopener noreferrer"
                   className="btn-green-outline mt-6 inline-flex h-11 items-center gap-2 rounded-lg px-5 text-xs font-medium"
                 >
-                  <MessageCircle className="h-3.5 w-3.5 text-[#174C3C]" strokeWidth={1.5} />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0B1A30]" strokeWidth={1.5} />
                   <span>{t.workers.requestMatchBtn}</span>
                 </a>
               </div>
@@ -260,10 +260,10 @@ export function HomePage() {
       </section>
 
       {/* ABOUT BAND */}
-      <section className="border-t border-[#174C3C]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="order-2 lg:order-1 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#C5A46D]/30 bg-[#F7F5F0] shadow-[0_30px_60px_-48px_rgba(23,76,60,0.6)]">
+            <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/30 bg-[#F6F9FC] shadow-[0_30px_60px_-48px_rgba(11,26,48,0.6)]">
               <img
                 src={assetUrl('/images/hero-home.webp')}
                 alt={t.about.imageAlt}
@@ -287,12 +287,12 @@ export function HomePage() {
             <ol className="mt-8 space-y-5">
               {t.about.values.map((value, index) => (
                 <li key={value.title} className="flex items-start gap-4">
-                  <span className="tabular mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#C5A46D]/50 text-[10px] font-semibold text-[#8A6D3B]">
+                  <span className="tabular mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1CAADD]/50 text-[10px] font-semibold text-[#255190]">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#252B29]">{value.title}</h3>
-                    <p className="mt-1 text-[13px] leading-[1.85] text-[#777D78]">
+                    <h3 className="text-sm font-semibold text-[#1B3660]">{value.title}</h3>
+                    <p className="mt-1 text-[13px] leading-[1.85] text-[#64748B]">
                       {value.description}
                     </p>
                   </div>
@@ -302,7 +302,7 @@ export function HomePage() {
 
             <Link
               to="/about"
-              className="link-underline mt-8 inline-flex items-center gap-2 text-xs font-semibold text-[#174C3C]"
+              className="link-underline mt-8 inline-flex items-center gap-2 text-xs font-semibold text-[#0B1A30]"
             >
               {isAr ? 'تعرّف على المكتب' : 'More about the office'}
               <ArrowIcon className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -312,7 +312,7 @@ export function HomePage() {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="border-t border-[#174C3C]/10 bg-[#F7F5F0] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.sections.whyUs.eyebrow}
@@ -323,12 +323,12 @@ export function HomePage() {
 
           <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-10 sm:grid-cols-2">
             {t.sections.whyUs.points.map((point, index) => (
-              <div key={point.title} className="border-t border-[#174C3C]/15 pt-6">
-                <span className="tabular text-xs font-semibold tracking-[0.12em] text-[#8A6D3B]">
+              <div key={point.title} className="border-t border-[#0B1A30]/15 pt-6">
+                <span className="tabular text-xs font-semibold tracking-[0.12em] text-[#255190]">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <h3 className="mt-3 text-base font-semibold text-[#252B29]">{point.title}</h3>
-                <p className="mt-2 max-w-md text-[13.5px] leading-[1.9] text-[#777D78]">
+                <h3 className="mt-3 text-base font-semibold text-[#1B3660]">{point.title}</h3>
+                <p className="mt-2 max-w-md text-[13.5px] leading-[1.9] text-[#64748B]">
                   {point.description}
                 </p>
               </div>
@@ -338,7 +338,7 @@ export function HomePage() {
       </section>
 
       {/* 4-STEP HIRING PROCESS */}
-      <section className="border-t border-[#174C3C]/10 bg-[#FFFFFF] py-16 sm:py-20">
+      <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={isAr ? 'آلية العمل' : 'How It Works'}
@@ -348,10 +348,10 @@ export function HomePage() {
 
           <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
-              <li key={step.num} className="border-t border-[#174C3C]/15 pt-5">
-                <span className="tabular block text-2xl font-semibold text-[#174C3C]">{step.num}</span>
-                <h3 className="mt-3 text-[15px] font-semibold text-[#252B29]">{step.title}</h3>
-                <p className="mt-2 text-[13px] leading-[1.85] text-[#777D78]">{step.text}</p>
+              <li key={step.num} className="border-t border-[#0B1A30]/15 pt-5">
+                <span className="tabular block text-2xl font-semibold text-[#0B1A30]">{step.num}</span>
+                <h3 className="mt-3 text-[15px] font-semibold text-[#1B3660]">{step.title}</h3>
+                <p className="mt-2 text-[13px] leading-[1.85] text-[#64748B]">{step.text}</p>
               </li>
             ))}
           </ol>
@@ -359,7 +359,7 @@ export function HomePage() {
       </section>
 
       {/* PACKAGES — clear hiring models (no invented prices) */}
-      <section className="border-t border-[#174C3C]/10 bg-[#F7F5F0] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={isAr ? 'باقات الاستقدام' : 'Hiring Packages'}
@@ -372,30 +372,30 @@ export function HomePage() {
             align="start"
           />
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[#174C3C]/12 bg-[#FFFFFF] lg:grid lg:grid-cols-3 lg:divide-x lg:divide-[#174C3C]/10 rtl:lg:divide-x-reverse">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#0B1A30]/12 bg-[#FFFFFF] lg:grid lg:grid-cols-3 lg:divide-x lg:divide-[#0B1A30]/10 rtl:lg:divide-x-reverse">
             {packages.map((pkg, idx) => {
               const isFeatured = idx === 0;
               return (
                 <article
                   key={pkg.id}
                   className={`flex h-full flex-col p-7 sm:p-8 ${
-                    idx > 0 ? 'border-t border-[#174C3C]/10 lg:border-t-0' : ''
+                    idx > 0 ? 'border-t border-[#0B1A30]/10 lg:border-t-0' : ''
                   }`}
                 >
-                  <p className="text-[11px] font-semibold tracking-[0.08em] text-[#8A6D3B]">
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-[#255190]">
                     {pkg.tag}
                   </p>
-                  <h3 className="mt-2.5 text-lg font-semibold leading-snug text-[#252B29]">
+                  <h3 className="mt-2.5 text-lg font-semibold leading-snug text-[#1B3660]">
                     {pkg.title}
                   </h3>
-                  <p className="mt-2.5 text-[13.5px] leading-[1.9] text-[#777D78]">
+                  <p className="mt-2.5 text-[13.5px] leading-[1.9] text-[#64748B]">
                     {pkg.description}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5 border-t border-[#174C3C]/10 pt-5 text-[13px] text-[#5E665F]">
+                  <ul className="mt-6 space-y-2.5 border-t border-[#0B1A30]/10 pt-5 text-[13px] text-[#475569]">
                     {pkg.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#174C3C]" strokeWidth={1.75} />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0B1A30]" strokeWidth={1.75} />
                         <span className="leading-relaxed">{feat}</span>
                       </li>
                     ))}
@@ -422,7 +422,7 @@ export function HomePage() {
 
       {/* BROWSE BY NATIONALITY — live counts from local DB */}
       {hasWorkers && (
-        <section className="border-t border-[#174C3C]/10 bg-[#FFFFFF] py-14 sm:py-16">
+        <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
@@ -432,7 +432,7 @@ export function HomePage() {
               />
               <Link
                 to="/workers"
-                className="link-underline text-xs font-medium text-[#174C3C] hover:text-[#252B29]"
+                className="link-underline text-xs font-medium text-[#0B1A30] hover:text-[#1B3660]"
               >
                 {isAr ? 'عرض كافة الجنسيات' : 'View all nationalities'}
               </Link>
@@ -447,8 +447,8 @@ export function HomePage() {
                     to={`/workers?nationality=${nat.key}`}
                     className="surface-card card-lift flex items-center justify-between gap-3 rounded-xl px-4 py-4"
                   >
-                    <span className="text-sm font-semibold text-[#252B29]">{nat[lang]}</span>
-                    <span className="tabular inline-flex h-7 min-w-[28px] items-center justify-center rounded-full border border-[#174C3C]/25 bg-[#F7F5F0] px-2 text-xs font-medium text-[#174C3C]">
+                    <span className="text-sm font-semibold text-[#1B3660]">{nat[lang]}</span>
+                    <span className="tabular inline-flex h-7 min-w-[28px] items-center justify-center rounded-full border border-[#0B1A30]/25 bg-[#F6F9FC] px-2 text-xs font-medium text-[#0B1A30]">
                       {count}
                     </span>
                   </Link>
@@ -461,7 +461,7 @@ export function HomePage() {
 
       {/* TESTIMONIALS — hidden until real verified reviews are added */}
       {SITE_CONFIG.features.showTestimonialsSection && (
-        <section className="bg-[#F7F5F0] py-16 sm:py-20">
+        <section className="bg-[#F6F9FC] py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
               eyebrow={t.sections.testimonials.eyebrow}
@@ -473,7 +473,7 @@ export function HomePage() {
       )}
 
       {/* FAQ */}
-      <section className="border-t border-[#174C3C]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
+      <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="lg:col-span-4">
             <SectionHeading
@@ -490,7 +490,7 @@ export function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section className="border-t border-[#174C3C]/10 bg-[#F7F5F0] py-16 sm:py-20 lg:py-24" id="contact">
+      <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24" id="contact">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.sections.contact.eyebrow}
@@ -501,29 +501,29 @@ export function HomePage() {
 
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-5">
-              <dl className="divide-y divide-[#174C3C]/10 border-y border-[#174C3C]/10 text-sm">
+              <dl className="divide-y divide-[#0B1A30]/10 border-y border-[#0B1A30]/10 text-sm">
                 <div className="py-5">
-                  <dt className="text-xs text-[#777D78]">{t.sections.contact.phoneLabel}</dt>
+                  <dt className="text-xs text-[#64748B]">{t.sections.contact.phoneLabel}</dt>
                   <dd className="mt-1">
                     <a
                       href={`tel:${settings.phoneDisplay}`}
                       dir="ltr"
-                      className="tabular text-lg font-semibold text-[#252B29] transition-colors hover:text-[#174C3C]"
+                      className="tabular text-lg font-semibold text-[#1B3660] transition-colors hover:text-[#0B1A30]"
                     >
                       {settings.phoneDisplay}
                     </a>
-                    <p className="mt-1 text-xs text-[#777D78]">{t.sections.contact.phoneNote}</p>
+                    <p className="mt-1 text-xs text-[#64748B]">{t.sections.contact.phoneNote}</p>
                   </dd>
                 </div>
 
                 <div className="py-5">
-                  <dt className="text-xs text-[#777D78]">{t.sections.contact.addressLabel}</dt>
-                  <dd className="mt-1 font-medium text-[#252B29]">{settings.address[lang]}</dd>
-                  <dd className="mt-1 text-xs text-[#777D78]">{settings.workingHours[lang]}</dd>
+                  <dt className="text-xs text-[#64748B]">{t.sections.contact.addressLabel}</dt>
+                  <dd className="mt-1 font-medium text-[#1B3660]">{settings.address[lang]}</dd>
+                  <dd className="mt-1 text-xs text-[#64748B]">{settings.workingHours[lang]}</dd>
                 </div>
 
                 <div className="py-5">
-                  <dt className="text-xs text-[#777D78]">{t.sections.contact.whatsappLabel}</dt>
+                  <dt className="text-xs text-[#64748B]">{t.sections.contact.whatsappLabel}</dt>
                   <dd className="mt-3">
                     <a
                       href={whatsappUrl}
@@ -538,7 +538,7 @@ export function HomePage() {
               </dl>
 
               {SITE_CONFIG.contact.mapEmbedUrl ? (
-                <div className="mt-6 overflow-hidden rounded-xl border border-[#174C3C]/12">
+                <div className="mt-6 overflow-hidden rounded-xl border border-[#0B1A30]/12">
                   <iframe
                     src={SITE_CONFIG.contact.mapEmbedUrl}
                     title={t.sections.contact.mapUnavailableTitle}
@@ -548,8 +548,8 @@ export function HomePage() {
                   />
                 </div>
               ) : (
-                <div className="mt-6 rounded-xl border border-dashed border-[#C5A46D]/45 bg-[#F7F5F0] p-4 text-xs leading-relaxed text-[#777D78]">
-                  <p className="font-medium text-[#252B29]">
+                <div className="mt-6 rounded-xl border border-dashed border-[#1CAADD]/45 bg-[#F6F9FC] p-4 text-xs leading-relaxed text-[#64748B]">
+                  <p className="font-medium text-[#1B3660]">
                     {t.sections.contact.mapUnavailableTitle}
                   </p>
                   <p className="mt-1">{t.sections.contact.mapUnavailableText}</p>
