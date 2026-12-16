@@ -94,6 +94,6 @@ export const SITE_CONFIG: SiteConfig = {
   },
   features: {
     showTestimonialsSection: false,
-    workerProfilesMode: 'preview',
+    workerProfilesMode: 'live',
   },
 };
