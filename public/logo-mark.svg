@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Tadbeer Easy">
-  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.5" fill="#0B1A30"/>
-  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.5" stroke="#1CAADD" stroke-opacity="0.75" stroke-width="1.5" fill="none"/>
-  <path d="M16.5 34V23.5C16.5 19.4 19.9 16 24 16C28.1 16 31.5 19.4 31.5 23.5V34" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <path d="M19.8 28.2L22.6 31.2L28.3 24.9" stroke="#1CAADD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Tadbeer Easy">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B3660"/>
+      <stop offset="100%" stop-color="#0B1A30"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="18" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7FD3F0"/>
+      <stop offset="100%" stop-color="#1CAADD"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#cyan)" stroke-opacity="0.7" stroke-width="1.5"/>
+  <path d="M14 31.5L30.2 17.8C31.25 16.9 32.75 16.9 33.8 17.8L50 31.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 29.5V43.2C20 46.2 22.4 48.5 25.4 48.5H38.6C41.6 48.5 44 46.2 44 43.2V29.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+  <path d="M32 42.3C32 42.3 25.5 38.4 25.5 33.7C25.5 31.5 27.1 29.9 29.1 29.9C30.4 29.9 31.4 30.6 32 31.6C32.6 30.6 33.6 29.9 34.9 29.9C36.9 29.9 38.5 31.5 38.5 33.7C38.5 38.4 32 42.3 32 42.3Z" fill="url(#cyan)"/>
+  <path d="M47 13.5L48.1 16.4L51 17.5L48.1 18.6L47 21.5L45.9 18.6L43 17.5L45.9 16.4L47 13.5Z" fill="#7FD3F0"/>
 </svg>

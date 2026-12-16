@@ -47,7 +47,7 @@ export function Header() {
           className="flex shrink-0 items-center rounded-md focus:outline-none"
           aria-label={lang === 'ar' ? 'تدبير إيزي — الصفحة الرئيسية' : 'Tadbeer Easy — Home'}
         >
-          <BrandLogo markSize={38} inverted />
+          <BrandLogo markSize={48} inverted />
         </Link>
 
         {/* Horizontal navigation with cyan active indicator */}

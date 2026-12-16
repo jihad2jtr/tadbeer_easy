@@ -26,7 +26,7 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-5 lg:col-span-5">
             <Link to="/" className="inline-flex rounded-md">
-              <BrandLogo markSize={44} inverted />
+              <BrandLogo markSize={56} inverted />
             </Link>
             <p className="max-w-sm text-sm leading-[1.9] text-[#EAF1FA]/65">
               {t.footer.aboutText}
