@@ -43,8 +43,8 @@ export function ServicesPage() {
 
           <div className="surface-card mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl p-8 text-center sm:flex-row sm:text-start">
             <div>
-              <h2 className="text-xl font-semibold text-[#1B3660]">{t.about.ctaTitle}</h2>
-              <p className="mt-1.5 text-sm text-[#64748B]">{t.about.ctaDesc}</p>
+              <h2 className="text-xl font-bold text-[#0B1A30]">{t.about.ctaTitle}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#1B3660]/90">{t.about.ctaDesc}</p>
             </div>
             <a
               href={whatsappUrl}
