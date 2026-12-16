@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { SeoHead } from '../components/common/SeoHead';
