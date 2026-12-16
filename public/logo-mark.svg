@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Tadbeer Easy">
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.5" fill="#10172A"/>
+  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.5" stroke="#9257E5" stroke-opacity="0.75" stroke-width="1.5" fill="none"/>
+  <path d="M16.5 34V23.5C16.5 19.4 19.9 16 24 16C28.1 16 31.5 19.4 31.5 23.5V34" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M19.8 28.2L22.6 31.2L28.3 24.9" stroke="#35D07F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F5F0;
+  --color-emerald: #174C3C;
+  --color-sage: #648675;
+  --color-champagne: #C5A46D;
+  --color-ink: #252B29;
+  --color-muted: #777D78;
+  --color-mint: #EAF0EB;
+}
+
+:root {
+  /* Core palette — warm, hospitality-inspired */
+  --bg-primary: #F7F5F0;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-tint: #EAF0EB;
+  --green-primary: #174C3C;
+  --green-secondary: #648675;
+  --gold: #C5A46D;
+  --text-main: #252B29;
+  --text-secondary: #777D78;
+  --hairline: rgba(23, 76, 60, 0.14);
+  --hairline-strong: rgba(23, 76, 60, 0.24);
+  --gold-hairline: rgba(197, 164, 109, 0.55);
+
+  /* Design-engineering easing & timing tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-card: 280ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  overflow-x: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ar"] body {
+  font-family: 'IBM Plex Sans Arabic', 'Tajawal', system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Editorial heading rhythm */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+/* Warm white card with a whisper of depth — never a glow */
+.surface-card,
+.glass-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 1px 2px rgba(23, 76, 60, 0.06),
+    0 20px 42px -26px rgba(23, 76, 60, 0.38);
+  transition:
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-card) var(--ease-out),
+    box-shadow var(--duration-card) var(--ease-out);
+}
+
+/* Photo zooms inside clipped frames — hover-capable devices only */
+.card-media-img {
+  transition: transform 420ms var(--ease-out), opacity var(--duration-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-card:hover,
+  .glass-card:hover {
+    border-color: var(--gold-hairline);
+    box-shadow:
+      0 1px 2px rgba(23, 76, 60, 0.05),
+      0 22px 48px -26px rgba(23, 76, 60, 0.3);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .card-lift:hover .card-media-img {
+    transform: scale(1.035);
+  }
+}
+
+/* Thin gold rule used above section eyebrows */
+.gold-rule {
+  display: block;
+  height: 1px;
+  width: 44px;
+  background-color: var(--gold);
+}
+
+/* Section eyebrow: small, spaced, calm */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--green-primary);
+}
+
+html[lang="en"] .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+/* Kept for compatibility: a quiet gold hairline divider */
+.purple-divider {
+  height: 1px;
+  background-color: var(--gold-hairline);
+}
+
+/* Primary button — deep emerald, no glow */
+.btn-purple-solid {
+  background-color: var(--green-primary);
+  border: 1px solid var(--green-primary);
+  color: #FFFFFF;
+  transition:
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-purple-solid:hover {
+    background-color: #113A2E;
+    border-color: #113A2E;
+    box-shadow: 0 10px 24px -14px rgba(17, 58, 46, 0.7);
+  }
+}
+
+.btn-purple-solid:active {
+  transform: scale(0.98);
+}
+
+/* Secondary button — emerald outline on warm white */
+.btn-green-outline {
+  border: 1px solid rgba(23, 76, 60, 0.35);
+  background-color: transparent;
+  color: var(--green-primary);
+  transition:
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-green-outline:hover {
+    background-color: var(--bg-tint);
+    border-color: var(--green-primary);
+  }
+}
+
+.btn-green-outline:active {
+  transform: scale(0.98);
+}
+
+/* Gold outline — reserved for quiet, premium secondary actions */
+.btn-gold-outline {
+  border: 1px solid var(--gold-hairline);
+  background-color: transparent;
+  color: #8A6D3B;
+  transition:
+    background-color var(--duration-ui) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold-outline:hover {
+    background-color: rgba(197, 164, 109, 0.12);
+    border-color: var(--gold);
+  }
+}
+
+/* Pressable subtle control feedback */
+.pressable {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    border-color var(--duration-ui) var(--ease-out),
+    background-color var(--duration-ui) var(--ease-out),
+    color var(--duration-ui) var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.98);
+}
+
+/* Understated link underline */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-ui) var(--ease-out);
+}
+
+html[dir="ltr"] .link-underline::after {
+  transform-origin: left;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Decorative ambient blobs stay disabled */
+.ambient-purple {
+  display: none;
+}
+
+/* Custom RTL/LTR-aware select dropdown — light surface, gold chevron */
+select.select-clean {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777D78' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  color: var(--text-main);
+}
+
+html[dir="rtl"] select.select-clean {
+  background-position: left 12px center;
+  padding-left: 38px;
+  padding-right: 14px;
+}
+
+html[dir="ltr"] select.select-clean {
+  background-position: right 12px center;
+  padding-right: 38px;
+  padding-left: 14px;
+}
+
+/* Tabular numerals for IDs, ages, experience and phone numbers */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFECE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC9BC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-secondary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Accessibility: gentler transitions for reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-lift:hover,
+  .card-lift:hover .card-media-img,
+  .btn-green-outline:active,
+  .btn-purple-solid:active,
+  .pressable:active {
+    transform: none;
+  }
+
+  .surface-card,
+  .glass-card,
+  .card-media-img,
+  .btn-green-outline,
+  .btn-purple-solid,
+  .pressable,
+  .link-underline::after {
+    transition-duration: 120ms;
+  }
+}
