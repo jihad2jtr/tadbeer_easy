@@ -1,4 +1,4 @@
-﻿import { SITE_CONFIG } from '../../config/site';
+import { SITE_CONFIG } from '../../config/site';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 const ARABIC_RANGE = /[\u0600-\u06FF]/;

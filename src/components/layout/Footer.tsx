@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { BrandLogo } from '../common/BrandLogo';
 import { useDatabase } from '../../context/DatabaseContext';
 import { useLanguage } from '../../i18n/LanguageContext';
