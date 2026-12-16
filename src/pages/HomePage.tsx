@@ -7,6 +7,7 @@ import { SectionHeading } from '../components/common/SectionHeading';
 import { SeoHead } from '../components/common/SeoHead';
 import { ServiceCard } from '../components/common/ServiceCard';
 import { HeroQuickSearch } from '../components/home/HeroQuickSearch';
+import { UaeCoverageMap } from '../components/home/UaeCoverageMap';
 import { WorkerCard } from '../components/workers/WorkerCard';
 import { SITE_CONFIG } from '../config/site';
 import { useDatabase } from '../context/DatabaseContext';
@@ -152,28 +153,7 @@ export function HomePage() {
               transition={{ duration: 0.55, ease: [0.23, 1, 0.32, 1], delay: 0.08 }}
               className="lg:col-span-7"
             >
-              <div className="relative">
-                <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/35 bg-[#FFFFFF] shadow-[0_30px_70px_-45px_rgba(11,26,48,0.55)]">
-                  <img
-                    src={assetUrl('/images/hero-home.webp')}
-                    alt={t.hero.imageAlt}
-                    width={1344}
-                    height={756}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-
-                <div className="absolute bottom-4 start-4 hidden max-w-[19rem] rounded-xl border border-[#1CAADD]/40 bg-[#F6F9FC]/95 p-4 shadow-[0_18px_40px_-28px_rgba(11,26,48,0.6)] backdrop-blur-sm sm:block">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] text-[#0B1A30]">
-                    {t.hero.cardLabel}
-                  </p>
-                  <p className="mt-1 text-[11.5px] leading-[1.7] text-[#475569]">
-                    {t.hero.cardText}
-                  </p>
-                </div>
-              </div>
+              <UaeCoverageMap />
             </motion.div>
           </div>
 
