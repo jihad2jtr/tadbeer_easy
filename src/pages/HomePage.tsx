@@ -155,10 +155,10 @@ export function HomePage() {
               <div className="relative">
                 <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/35 bg-[#FFFFFF] shadow-[0_30px_70px_-45px_rgba(11,26,48,0.55)]">
                   <img
-                    src={assetUrl('/images/hero-family.webp')}
+                    src={assetUrl('/images/hero-home.webp')}
                     alt={t.hero.imageAlt}
-                    width={1200}
-                    height={900}
+                    width={1344}
+                    height={756}
                     fetchPriority="high"
                     decoding="async"
                     className="aspect-[4/3] w-full object-cover"
@@ -265,10 +265,10 @@ export function HomePage() {
           <div className="order-2 lg:order-1 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/30 bg-[#F6F9FC] shadow-[0_30px_60px_-48px_rgba(11,26,48,0.6)]">
               <img
-                src={assetUrl('/images/hero-home.webp')}
+                src={assetUrl('/images/about-hospitality.webp')}
                 alt={t.about.imageAlt}
-                width={1344}
-                height={756}
+                width={1000}
+                height={750}
                 loading="lazy"
                 decoding="async"
                 className="aspect-[16/11] w-full object-cover"
