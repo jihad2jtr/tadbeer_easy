@@ -13,6 +13,7 @@ import { useDatabase } from '../context/DatabaseContext';
 import { FAQ_DATA } from '../data/services';
 import { NATIONALITY_OPTIONS } from '../data/workers';
 import { useLanguage } from '../i18n/LanguageContext';
+import { assetUrl } from '../utils/assetUrl';
 import { getGeneralContactUrl, getRecruitmentInquiryUrl } from '../utils/whatsapp';
 
 export function HomePage() {
@@ -154,7 +155,7 @@ export function HomePage() {
               <div className="relative">
                 <div className="overflow-hidden rounded-2xl border border-[#C5A46D]/35 bg-[#FFFFFF] shadow-[0_30px_70px_-45px_rgba(23,76,60,0.55)]">
                   <img
-                    src="/images/hero-family.webp"
+                    src={assetUrl('/images/hero-family.webp')}
                     alt={t.hero.imageAlt}
                     width={1200}
                     height={900}
@@ -264,7 +265,7 @@ export function HomePage() {
           <div className="order-2 lg:order-1 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#C5A46D]/30 bg-[#F7F5F0] shadow-[0_30px_60px_-48px_rgba(23,76,60,0.6)]">
               <img
-                src="/images/hero-home.webp"
+                src={assetUrl('/images/hero-home.webp')}
                 alt={t.about.imageAlt}
                 width={1344}
                 height={756}

@@ -5,6 +5,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { useDatabase } from '../context/DatabaseContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { getGeneralContactUrl } from '../utils/whatsapp';
+import { assetUrl } from '../utils/assetUrl';
 
 export function AboutPage() {
   const { lang, t } = useLanguage();
@@ -37,7 +38,7 @@ export function AboutPage() {
             <div className="overflow-hidden rounded-2xl border border-[#174C3C]/30 bg-[#FFFFFF] p-2 shadow-2xl shadow-black/45">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                 <img
-                  src="/images/about-hospitality.webp"
+                  src={assetUrl('/images/about-hospitality.webp')}
                   alt={t.about.imageAlt}
                   width={1000}
                   height={750}

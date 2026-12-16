@@ -1,4 +1,5 @@
 import type { WorkerProfile } from '../types';
+import { assetUrl } from '../utils/assetUrl';
 
 /**
  * Sample/preview worker profiles for internal design review only.
@@ -32,7 +33,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'كي الملابس', en: 'Ironing' },
     ],
     availability: 'available',
-    image: '/images/worker-1.webp',
+    image: assetUrl('/images/worker-1.webp'),
     summary: {
       ar: 'ملف تجريبي يوضح خبرة خمس سنوات في رعاية الأطفال وتنظيم شؤون المنزل اليومية والتواصل باللغة الإنجليزية.',
       en: 'Sample profile illustrating five years of experience in childcare, daily household organization, and English communication.',
@@ -60,7 +61,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'تنظيم الغرف', en: 'Room Organization' },
     ],
     availability: 'available',
-    image: '/images/worker-2.webp',
+    image: assetUrl('/images/worker-2.webp'),
     summary: {
       ar: 'ملف تجريبي لعاملة منزلية ذات مهارة في التنظيف والترتيب والعناية بالملابس مع مستوى جيد في اللغة الإنجليزية.',
       en: 'Sample profile for a housekeeper skilled in cleaning, room organization, and garment care with solid English skills.',
@@ -92,7 +93,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'نظافة المطبخ', en: 'Kitchen Hygiene' },
     ],
     availability: 'available',
-    image: '/images/worker-3.webp',
+    image: assetUrl('/images/worker-3.webp'),
     summary: {
       ar: 'ملف تجريبي يوضح خبرة طويلة في تحضير الوجبات العائلية اليومية وتنظيم المطبخ والالتزام بمعايير النظافة.',
       en: 'Sample profile highlighting extensive experience preparing daily family meals and maintaining high kitchen hygiene.',
@@ -123,7 +124,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'متابعة الأنشطة المنزلية', en: 'Playtime Supervision' },
     ],
     availability: 'available',
-    image: '/images/worker-4.webp',
+    image: assetUrl('/images/worker-4.webp'),
     summary: {
       ar: 'ملف تجريبي لجليسة أطفال متمرسة في العناية بالرضع والأطفال الصغار وتنظيم أوقات اللعب والنوم.',
       en: 'Sample profile for a babysitter experienced with infants and toddlers, organizing playtime and rest routines.',
@@ -155,7 +156,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'الطهي اليومي', en: 'Daily Cooking' },
     ],
     availability: 'available',
-    image: '/images/worker-5.webp',
+    image: assetUrl('/images/worker-5.webp'),
     summary: {
       ar: 'ملف تجريبي يوضح خبرة ست سنوات في الرعاية المنزلية والتواصل باللغة العربية وإدارة المهام اليومية.',
       en: 'Sample profile showing six years of home care experience, Arabic communication, and daily household management.',
@@ -186,7 +187,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'ترتيب المطبخ', en: 'Kitchen Tidying' },
     ],
     availability: 'unavailable',
-    image: '/images/worker-6.webp',
+    image: assetUrl('/images/worker-6.webp'),
     summary: {
       ar: 'ملف تجريبي لحالة "غير متاحة حالياً" لتوضيح آلية التمييز والتصفية حسب الحالة داخل دليل العاملات.',
       en: 'Sample profile set to "Unavailable" to demonstrate clear status indicators and availability filtering in the directory.',
@@ -217,7 +218,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'كي الملابس', en: 'Ironing' },
     ],
     availability: 'available',
-    image: '/images/worker-5.webp',
+    image: assetUrl('/images/worker-5.webp'),
     summary: {
       ar: 'ملف تجريبي لعاملة منزلية بخبرة سنتين، مناسب لتجربة فلتر سنوات الخبرة والفئة العمرية.',
       en: 'Sample profile for a housekeeper with two years of experience, useful for testing experience and age filters.',
@@ -248,7 +249,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'ترتيب غرف الأطفال', en: 'Kids Room Care' },
     ],
     availability: 'available',
-    image: '/images/worker-2.webp',
+    image: assetUrl('/images/worker-2.webp'),
     summary: {
       ar: 'ملف تجريبي لمربية أطفال بخبرة ست سنوات، مع إتقان اللغة الإنجليزية ومساعدة الأطفال في روتينهم اليومي.',
       en: 'Sample profile for a nanny with six years of experience, fluent in English and supportive of children’s routines.',
@@ -280,7 +281,7 @@ export const SAMPLE_WORKERS: WorkerProfile[] = [
       { ar: 'مساندة كبار السن', en: 'Elder Support' },
     ],
     availability: 'unavailable',
-    image: '/images/worker-3.webp',
+    image: assetUrl('/images/worker-3.webp'),
     summary: {
       ar: 'ملف تجريبي يوضح خبرة واسعة في الرعاية المنزلية والطهي والتواصل باللغتين العربية والإنجليزية.',
       en: 'Sample profile highlighting broad experience in home care, cooking, and bilingual Arabic-English communication.',

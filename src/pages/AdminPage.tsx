@@ -27,16 +27,17 @@ import type { RequestStatus } from '../db/localDatabase';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { WorkerAvailability, WorkerProfile, WorkerSpecialty } from '../types';
 import { buildWhatsappUrl } from '../utils/whatsapp';
+import { assetUrl } from '../utils/assetUrl';
 
 type TabKey = 'workers' | 'requests' | 'settings';
 
 const PRESET_IMAGES = [
-  '/images/worker-1.webp',
-  '/images/worker-2.webp',
-  '/images/worker-3.webp',
-  '/images/worker-4.webp',
-  '/images/worker-5.webp',
-  '/images/worker-6.webp',
+  assetUrl('/images/worker-1.webp'),
+  assetUrl('/images/worker-2.webp'),
+  assetUrl('/images/worker-3.webp'),
+  assetUrl('/images/worker-4.webp'),
+  assetUrl('/images/worker-5.webp'),
+  assetUrl('/images/worker-6.webp'),
 ];
 
 interface WorkerFormState {

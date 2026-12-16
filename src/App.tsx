@@ -37,7 +37,7 @@ export function App() {
   return (
     <LanguageProvider>
       <DatabaseProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <ScrollToTop />
           <Layout>
             <Suspense fallback={<PageLoader />}>
