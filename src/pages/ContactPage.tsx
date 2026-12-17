@@ -33,7 +33,7 @@ export function ContactPage() {
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          <div className={settings.showContactForm ? 'flex flex-col gap-4 lg:col-span-5' : 'flex flex-col gap-4 lg:col-span-12'}>
             <div className="surface-card rounded-2xl p-6">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0B1A30]/35 bg-[#0B1A30]/15 text-[#0B1A30]">
@@ -106,9 +106,11 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <RecruitmentForm />
-          </div>
+          {settings.showContactForm && (
+            <div className="lg:col-span-7">
+              <RecruitmentForm />
+            </div>
+          )}
         </div>
       </section>
     </>

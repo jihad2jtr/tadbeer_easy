@@ -865,6 +865,42 @@ export function AdminPage() {
                   </button>
                 </div>
 
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D4E5F2] bg-[#F6F9FC] p-4">
+                  <div>
+                    <p className="text-sm font-semibold text-[#0B1A30]">
+                      {isAr ? 'إظهار قسم «أخبرنا بما تحتاج وسنتواصل معك»' : 'Show "Tell Us What You Need" Form'}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      {isAr
+                        ? 'تحكم في إظهار أو إخفاء قسم ونموذج التواصل من الصفحة الرئيسية وصفحة اتصل بنا.'
+                        : 'Show or hide the recruitment request form section on Home and Contact pages.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={settingsDraft.showContactForm}
+                    onClick={() =>
+                      setSettingsDraft((p) => ({ ...p, showContactForm: !p.showContactForm }))
+                    }
+                    className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                      settingsDraft.showContactForm ? 'bg-[#17805A]' : 'bg-[#CBD5E1]'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                        settingsDraft.showContactForm
+                          ? isAr
+                            ? '-translate-x-6'
+                            : 'translate-x-6'
+                          : isAr
+                            ? '-translate-x-1'
+                            : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+
                 <div className="space-y-4 rounded-xl border border-[#D4E5F2] bg-[#F6F9FC] p-4">
                   <div className="flex items-center justify-between gap-4">
                     <div>

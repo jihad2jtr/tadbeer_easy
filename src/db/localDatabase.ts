@@ -26,6 +26,7 @@ export interface OfficeSettings {
   workingHours: LocalizedText;
   showWorkersPage: boolean;
   showOfficeImage: boolean;
+  showContactForm: boolean;
   officeImage: string;
   instagram: string;
   facebook: string;
@@ -51,6 +52,7 @@ export function getDefaultSettings(): OfficeSettings {
     workingHours: { ...SITE_CONFIG.contact.workingHours },
     showWorkersPage: true,
     showOfficeImage: false,
+    showContactForm: true,
     officeImage: '/images/office-reception.jpg',
     instagram: SITE_CONFIG.social.instagram,
     facebook: SITE_CONFIG.social.facebook,
@@ -145,6 +147,7 @@ export function loadLocalDatabase(): LocalDatabaseSnapshot {
         phoneDisplay,
         showWorkersPage: parsed.settings.showWorkersPage ?? defaults.showWorkersPage,
         showOfficeImage: parsed.settings.showOfficeImage ?? defaults.showOfficeImage,
+        showContactForm: parsed.settings.showContactForm ?? defaults.showContactForm,
         officeImage: parsed.settings.officeImage || defaults.officeImage,
       },
     };
