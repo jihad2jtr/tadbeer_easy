@@ -245,7 +245,7 @@ export function HomePage() {
           <div className="order-2 lg:order-1 lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/30 bg-[#F6F9FC] shadow-[0_30px_60px_-48px_rgba(11,26,48,0.6)]">
               <img
-                src={assetUrl('/images/about-hospitality.webp')}
+                src={assetUrl('/images/office-reception.jpg')}
                 alt={t.about.imageAlt}
                 width={1000}
                 height={750}

@@ -38,7 +38,7 @@ export function AboutPage() {
             <div className="overflow-hidden rounded-2xl border border-[#0B1A30]/30 bg-[#FFFFFF] p-2 shadow-2xl shadow-black/45">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl">
                 <img
-                  src={assetUrl('/images/about-hospitality.webp')}
+                  src={assetUrl('/images/office-reception.jpg')}
                   alt={t.about.imageAlt}
                   width={1000}
                   height={750}
