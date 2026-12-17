@@ -117,13 +117,13 @@ export function UaeCoverageMap() {
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#37D07F]" />
           </span>
           <span className="text-xs font-semibold text-white">
-            {isAr ? 'تغطية شاملة لجميع إمارات الدولة' : 'Full Coverage Across All 7 UAE Emirates'}
+            {isAr ? 'متواجدون في كل مكان' : 'Full Coverage Across All 7 UAE Emirates'}
           </span>
         </div>
 
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1CAADD]/40 bg-[#12284A] px-3 py-1 text-[11px] font-medium text-[#7FD3F0]">
           <MapPin className="h-3 w-3" strokeWidth={2} />
-          {isAr ? '7 إمارات · خدمة توصيل ومباشرة' : '7 Emirates · Direct Placement'}
+          {isAr ? '7 إمارات  خدمات على مدار 24 ساعة' : '7 Emirates · Direct Placement'}
         </span>
       </div>
 
