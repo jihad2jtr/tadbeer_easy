@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/tadbeer_easy/',
+  base: process.env.GITHUB_ACTIONS ? '/tadbeer_easy/' : '/',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',
