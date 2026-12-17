@@ -24,6 +24,7 @@ export interface OfficeSettings {
   phoneDisplay: string;
   address: LocalizedText;
   workingHours: LocalizedText;
+  showWorkersPage: boolean;
   instagram: string;
   facebook: string;
   tiktok: string;
@@ -46,6 +47,7 @@ export function getDefaultSettings(): OfficeSettings {
     phoneDisplay: SITE_CONFIG.contact.phoneDisplay,
     address: { ...SITE_CONFIG.contact.address },
     workingHours: { ...SITE_CONFIG.contact.workingHours },
+    showWorkersPage: true,
     instagram: SITE_CONFIG.social.instagram,
     facebook: SITE_CONFIG.social.facebook,
     tiktok: SITE_CONFIG.social.tiktok,
@@ -137,6 +139,7 @@ export function loadLocalDatabase(): LocalDatabaseSnapshot {
         ...defaults,
         ...parsed.settings,
         phoneDisplay,
+        showWorkersPage: parsed.settings.showWorkersPage ?? defaults.showWorkersPage,
       },
     };
   } catch {

@@ -44,7 +44,9 @@ export function Footer() {
             </h3>
             <ul className="space-y-3 text-sm">
               <li><Link to="/" className={linkClass}>{t.nav.home}</Link></li>
-              <li><Link to="/workers" className={linkClass}>{t.nav.workers}</Link></li>
+              {settings.showWorkersPage && (
+                <li><Link to="/workers" className={linkClass}>{t.nav.workers}</Link></li>
+              )}
               <li><Link to="/services" className={linkClass}>{t.nav.services}</Link></li>
               <li><Link to="/about" className={linkClass}>{t.nav.about}</Link></li>
               <li><Link to="/contact" className={linkClass}>{t.nav.contact}</Link></li>

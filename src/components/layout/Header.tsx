@@ -25,7 +25,7 @@ export function Header() {
 
   const navItems = [
     { to: '/', label: t.nav.home, end: true },
-    { to: '/workers', label: t.nav.workers },
+    ...(settings.showWorkersPage ? [{ to: '/workers', label: t.nav.workers }] : []),
     { to: '/services', label: t.nav.services },
     { to: '/about', label: t.nav.about },
     { to: '/contact', label: t.nav.contact },

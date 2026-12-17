@@ -661,6 +661,42 @@ export function AdminPage() {
                     />
                   </div>
                 </div>
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D4E5F2] bg-[#F6F9FC] p-4">
+                  <div>
+                    <p className="text-sm font-semibold text-[#0B1A30]">
+                      {isAr ? 'إظهار صفحة العاملات في الموقع' : 'Show Workers Directory Page'}
+                    </p>
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      {isAr
+                        ? 'عند الإيقاف، تختفي صفحة العاملات وروابطها من القائمة والفوتر والصفحة الرئيسية.'
+                        : 'When disabled, the Workers page and its links are hidden from the header, footer, and home page.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={settingsDraft.showWorkersPage}
+                    onClick={() =>
+                      setSettingsDraft((p) => ({ ...p, showWorkersPage: !p.showWorkersPage }))
+                    }
+                    className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                      settingsDraft.showWorkersPage ? 'bg-[#17805A]' : 'bg-[#CBD5E1]'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                        settingsDraft.showWorkersPage
+                          ? isAr
+                            ? '-translate-x-6'
+                            : 'translate-x-6'
+                          : isAr
+                            ? '-translate-x-1'
+                            : 'translate-x-1'
+                      }`}
+                    />
+                  </button>
+                </div>
+
                 <button
                   type="submit"
                   className="btn-purple-solid inline-flex h-11 items-center justify-center rounded-xl px-6 text-sm font-semibold cursor-pointer"

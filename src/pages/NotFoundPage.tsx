@@ -52,12 +52,14 @@ export function NotFoundPage() {
           </a>
         </div>
 
-        <Link
-          to="/workers"
-          className="link-underline mt-6 text-xs font-medium text-[#64748B] hover:text-[#1B3660]"
-        >
-          {t.notFound.workersBtn}
-        </Link>
+        {settings.showWorkersPage && (
+          <Link
+            to="/workers"
+            className="link-underline mt-6 text-xs font-medium text-[#64748B] hover:text-[#1B3660]"
+          >
+            {t.notFound.workersBtn}
+          </Link>
+        )}
       </section>
     </>
   );

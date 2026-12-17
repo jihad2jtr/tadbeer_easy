@@ -1,9 +1,9 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, type ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { BrandMark } from './components/common/BrandLogo';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { Layout } from './components/layout/Layout';
-import { DatabaseProvider } from './context/DatabaseContext';
+import { DatabaseProvider, useDatabase } from './context/DatabaseContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -33,6 +33,14 @@ function PageLoader() {
   );
 }
 
+function WorkersGuard({ children }: { children: ReactNode }) {
+  const { settings } = useDatabase();
+  if (!settings.showWorkersPage) {
+    return <Navigate to="/" replace />;
+  }
+  return <>{children}</>;
+}
+
 export function App() {
   return (
     <LanguageProvider>
@@ -43,8 +51,22 @@ export function App() {
             <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/workers" element={<WorkersPage />} />
-                <Route path="/workers/:id" element={<WorkerDetailPage />} />
+                <Route
+                  path="/workers"
+                  element={
+                    <WorkersGuard>
+                      <WorkersPage />
+                    </WorkersGuard>
+                  }
+                />
+                <Route
+                  path="/workers/:id"
+                  element={
+                    <WorkersGuard>
+                      <WorkerDetailPage />
+                    </WorkersGuard>
+                  }
+                />
                 <Route path="/services" element={<ServicesPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />

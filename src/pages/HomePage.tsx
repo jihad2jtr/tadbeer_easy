@@ -189,6 +189,7 @@ export function HomePage() {
       </section>
 
       {/* FEATURED WORKERS */}
+      {settings.showWorkersPage && (
       <section className="border-t border-[#0B1A30]/10 bg-[#F6F9FC] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -238,6 +239,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ABOUT BAND */}
       <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
@@ -401,7 +403,7 @@ export function HomePage() {
       </section>
 
       {/* BROWSE BY NATIONALITY — live counts from local DB */}
-      {hasWorkers && (
+      {settings.showWorkersPage && hasWorkers && (
         <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
