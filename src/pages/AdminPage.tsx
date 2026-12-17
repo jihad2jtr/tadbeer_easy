@@ -5,8 +5,12 @@ import {
   Database,
   Download,
   Edit3,
+  Eye,
+  EyeOff,
   Inbox,
   Info,
+  Lock,
+  LogOut,
   MessageCircle,
   Plus,
   RotateCcw,
@@ -28,6 +32,9 @@ import { useLanguage } from '../i18n/LanguageContext';
 import type { WorkerAvailability, WorkerProfile, WorkerSpecialty } from '../types';
 import { buildWhatsappUrl } from '../utils/whatsapp';
 import { assetUrl } from '../utils/assetUrl';
+
+const ADMIN_SESSION_KEY = 'tadbeer_easy_admin_auth';
+const ADMIN_PASS_CODE = 'jihad1994';
 
 type TabKey = 'workers' | 'requests' | 'settings';
 
@@ -98,6 +105,14 @@ export function AdminPage() {
     importDatabase,
     resetDatabase,
   } = useDatabase();
+
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+  });
+  const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState('');
 
   const [tab, setTab] = useState<TabKey>('workers');
   const [modalOpen, setModalOpen] = useState(false);
@@ -310,6 +325,95 @@ export function AdminPage() {
     },
   };
 
+  function handleLogin(e: FormEvent) {
+    e.preventDefault();
+    if (passwordInput === ADMIN_PASS_CODE) {
+      window.sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      setIsUnlocked(true);
+      setAuthError('');
+      setPasswordInput('');
+      return;
+    }
+    setAuthError(isAr ? 'كلمة المرور غير صحيحة' : 'Incorrect password');
+  }
+
+  function handleLogout() {
+    window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    setIsUnlocked(false);
+    setPasswordInput('');
+    setAuthError('');
+  }
+
+  if (!isUnlocked) {
+    return (
+      <>
+        <SeoHead
+          title={isAr ? 'تسجيل دخول الإدارة | تدبير إيزي' : 'Admin Login | Tadbeer Easy'}
+          description={isAr ? 'صفحة دخول لوحة الإدارة' : 'Admin dashboard login'}
+          noindex
+        />
+        <section className="flex min-h-[72vh] items-center justify-center px-4 py-16">
+          <div className="surface-card w-full max-w-md rounded-2xl p-7 sm:p-8">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1A30] text-[#7FD3F0]">
+              <Lock className="h-5 w-5" strokeWidth={1.8} />
+            </div>
+            <h1 className="mt-5 text-center text-xl font-bold text-[#0B1A30]">
+              {isAr ? 'لوحة الإدارة محمية' : 'Protected Admin Panel'}
+            </h1>
+            <p className="mt-1.5 text-center text-xs leading-relaxed text-[#64748B]">
+              {isAr
+                ? 'أدخل كلمة المرور للوصول إلى إدارة العاملات والطلبات وإعدادات الموقع.'
+                : 'Enter the password to access workers, requests, and site settings.'}
+            </p>
+
+            <form onSubmit={handleLogin} className="mt-6 space-y-4">
+              <div>
+                <label htmlFor="admin-password" className="mb-1.5 block text-xs font-semibold text-[#475569]">
+                  {isAr ? 'كلمة المرور' : 'Password'}
+                </label>
+                <div className="relative">
+                  <input
+                    id="admin-password"
+                    type={showPassword ? 'text' : 'password'}
+                    dir="ltr"
+                    autoFocus
+                    value={passwordInput}
+                    onChange={(e) => {
+                      setPasswordInput(e.target.value);
+                      if (authError) setAuthError('');
+                    }}
+                    placeholder="••••••••"
+                    className={`${inputClass} pe-10`}
+                    required
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((p) => !p)}
+                    className="absolute inset-y-0 end-0 flex items-center px-3 text-[#64748B] hover:text-[#0B1A30] cursor-pointer"
+                    aria-label={showPassword ? (isAr ? 'إخفاء' : 'Hide') : isAr ? 'إظهار' : 'Show'}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+                {authError && (
+                  <p className="mt-2 text-xs font-medium text-[#9A3B34]">{authError}</p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="btn-purple-solid inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold cursor-pointer"
+              >
+                <Lock className="h-4 w-4" />
+                <span>{isAr ? 'دخول' : 'Unlock Dashboard'}</span>
+              </button>
+            </form>
+          </div>
+        </section>
+      </>
+    );
+  }
+
   return (
     <>
       <SeoHead
@@ -348,6 +452,14 @@ export function AdminPage() {
               >
                 <Upload className="h-4 w-4 text-[#0B1A30]" />
                 <span>{isAr ? 'استيراد JSON' : 'Import JSON'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#9A3B34]/30 bg-[#FFFFFF] px-4 text-xs font-semibold text-[#9A3B34] hover:bg-[#9A3B34]/5 cursor-pointer"
+              >
+                <LogOut className="h-4 w-4" />
+                <span>{isAr ? 'قفل اللوحة' : 'Lock'}</span>
               </button>
               <input ref={importRef} type="file" accept="application/json" onChange={handleImport} className="hidden" />
             </div>
