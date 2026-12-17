@@ -122,6 +122,11 @@ export function loadLocalDatabase(): LocalDatabaseSnapshot {
       ...LIVE_WORKERS.filter((w) => !storedWorkerIds.has(w.id)),
     ];
 
+    const defaults = getDefaultSettings();
+    const storedPhone = parsed.settings.phoneDisplay;
+    const phoneDisplay =
+      !storedPhone || storedPhone === '0966666666666' ? defaults.phoneDisplay : storedPhone;
+
     return {
       version: 1,
       updatedAt: parsed.updatedAt || new Date().toISOString(),
@@ -129,8 +134,9 @@ export function loadLocalDatabase(): LocalDatabaseSnapshot {
       services: mergedServices,
       requests: parsed.requests,
       settings: {
-        ...getDefaultSettings(),
+        ...defaults,
         ...parsed.settings,
+        phoneDisplay,
       },
     };
   } catch {
@@ -155,5 +161,6 @@ export function saveLocalDatabase(snapshot: LocalDatabaseSnapshot): void {
 
 export function phoneToWhatsappDigits(raw: string): string {
   const digits = raw.replace(/\D/g, '');
-  return digits.startsWith('00') ? digits.slice(2) : digits.replace(/^0+/, '');
+  const normalized = digits.startsWith('00') ? digits.slice(2) : digits.replace(/^0+/, '');
+  return normalized.startsWith('9710') ? `971${normalized.slice(4)}` : normalized;
 }

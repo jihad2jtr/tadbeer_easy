@@ -50,11 +50,12 @@ export interface SiteConfig {
  * Central phone configuration (temporary number).
  * To change the phone & WhatsApp number across the entire site, edit ONLY this constant.
  */
-const CENTRAL_PHONE_RAW = '0966666666666';
+const CENTRAL_PHONE_RAW = '+9710547343728';
 
 function toWhatsappDigits(raw: string): string {
   const digits = raw.replace(/\D/g, '');
-  return digits.startsWith('00') ? digits.slice(2) : digits.replace(/^0+/, '');
+  const normalized = digits.startsWith('00') ? digits.slice(2) : digits.replace(/^0+/, '');
+  return normalized.startsWith('9710') ? `971${normalized.slice(4)}` : normalized;
 }
 
 export const SITE_CONFIG: SiteConfig = {
