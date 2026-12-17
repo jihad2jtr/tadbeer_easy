@@ -245,21 +245,23 @@ export function HomePage() {
       {/* ABOUT BAND */}
       <section className="border-t border-[#0B1A30]/10 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <div className="order-2 lg:order-1 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/30 bg-[#F6F9FC] shadow-[0_30px_60px_-48px_rgba(11,26,48,0.6)]">
-              <img
-                src={assetUrl('/images/office-reception.jpg')}
-                alt={t.about.imageAlt}
-                width={1000}
-                height={750}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/11] w-full object-cover"
-              />
+          {settings.showOfficeImage && (
+            <div className="order-2 lg:order-1 lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#1CAADD]/30 bg-[#F6F9FC] shadow-[0_30px_60px_-48px_rgba(11,26,48,0.6)]">
+                <img
+                  src={assetUrl(settings.officeImage || '/images/office-reception.jpg')}
+                  alt={t.about.imageAlt}
+                  width={1000}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/11] w-full object-cover"
+                />
+              </div>
             </div>
-          </div>
+          )}
 
-          <div className="order-1 lg:order-2 lg:col-span-6">
+          <div className={`order-1 lg:order-2 ${settings.showOfficeImage ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
             <SectionHeading
               eyebrow={t.about.eyebrow}
               title={t.about.title}

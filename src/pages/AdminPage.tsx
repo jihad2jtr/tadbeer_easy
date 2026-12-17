@@ -184,6 +184,30 @@ export function AdminPage() {
     reader.readAsDataURL(file);
   }
 
+  function handleOfficeImageUpload(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast(isAr ? 'يرجى اختيار ملف صورة فقط.' : 'Please select an image file only.');
+      return;
+    }
+    if (file.size > 1_500_000) {
+      showToast(
+        isAr
+          ? 'حجم الصورة كبير للتخزين المحلي (الحد الأقصى 1.5MB).'
+          : 'Image too large for localStorage (max 1.5MB).'
+      );
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setSettingsDraft((prev) => ({ ...prev, officeImage: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
   function toggleLangOption(key: string) {
     setForm((prev) => ({
       ...prev,
@@ -839,6 +863,78 @@ export function AdminPage() {
                       }`}
                     />
                   </button>
+                </div>
+
+                <div className="space-y-4 rounded-xl border border-[#D4E5F2] bg-[#F6F9FC] p-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-[#0B1A30]">
+                        {isAr ? 'إظهار صورة المكتب في الموقع' : 'Show Office Image on Site'}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#64748B]">
+                        {isAr
+                          ? 'الافتراضي مخفية. يمكنك إظهارها أو تغيير صورتها من هنا.'
+                          : 'Hidden by default. Toggle visibility or upload a custom office photo.'}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={settingsDraft.showOfficeImage}
+                      onClick={() =>
+                        setSettingsDraft((p) => ({ ...p, showOfficeImage: !p.showOfficeImage }))
+                      }
+                      className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                        settingsDraft.showOfficeImage ? 'bg-[#17805A]' : 'bg-[#CBD5E1]'
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+                          settingsDraft.showOfficeImage
+                            ? isAr
+                              ? '-translate-x-6'
+                              : 'translate-x-6'
+                            : isAr
+                              ? '-translate-x-1'
+                              : 'translate-x-1'
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 border-t border-[#D4E5F2] pt-3">
+                    <img
+                      src={assetUrl(settingsDraft.officeImage || '/images/office-reception.jpg')}
+                      alt={isAr ? 'معاينة صورة المكتب' : 'Office photo preview'}
+                      className="h-16 w-24 rounded-lg border border-[#D4E5F2] object-cover"
+                    />
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#0B1A30]/20 bg-[#FFFFFF] px-3 text-xs font-semibold text-[#1B3660] hover:border-[#0B1A30] cursor-pointer">
+                        <Upload className="h-3.5 w-3.5" />
+                        <span>{isAr ? 'تغيير صورة المكتب' : 'Change Photo'}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handleOfficeImageUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      {settingsDraft.officeImage !== '/images/office-reception.jpg' && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSettingsDraft((p) => ({
+                              ...p,
+                              officeImage: '/images/office-reception.jpg',
+                            }))
+                          }
+                          className="inline-flex h-9 items-center rounded-lg border border-[#64748B]/30 bg-[#FFFFFF] px-3 text-xs font-medium text-[#64748B] hover:text-[#1B3660] cursor-pointer"
+                        >
+                          {isAr ? 'استعادة الافتراضية' : 'Reset Default'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 <button

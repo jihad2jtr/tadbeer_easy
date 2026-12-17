@@ -25,6 +25,8 @@ export interface OfficeSettings {
   address: LocalizedText;
   workingHours: LocalizedText;
   showWorkersPage: boolean;
+  showOfficeImage: boolean;
+  officeImage: string;
   instagram: string;
   facebook: string;
   tiktok: string;
@@ -48,6 +50,8 @@ export function getDefaultSettings(): OfficeSettings {
     address: { ...SITE_CONFIG.contact.address },
     workingHours: { ...SITE_CONFIG.contact.workingHours },
     showWorkersPage: true,
+    showOfficeImage: false,
+    officeImage: '/images/office-reception.jpg',
     instagram: SITE_CONFIG.social.instagram,
     facebook: SITE_CONFIG.social.facebook,
     tiktok: SITE_CONFIG.social.tiktok,
@@ -140,6 +144,8 @@ export function loadLocalDatabase(): LocalDatabaseSnapshot {
         ...parsed.settings,
         phoneDisplay,
         showWorkersPage: parsed.settings.showWorkersPage ?? defaults.showWorkersPage,
+        showOfficeImage: parsed.settings.showOfficeImage ?? defaults.showOfficeImage,
+        officeImage: parsed.settings.officeImage || defaults.officeImage,
       },
     };
   } catch {

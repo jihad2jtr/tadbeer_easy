@@ -34,23 +34,25 @@ export function AboutPage() {
 
       <section className="py-14 sm:py-20">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#0B1A30]/30 bg-[#FFFFFF] p-2 shadow-2xl shadow-black/45">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-                <img
-                  src={assetUrl('/images/office-reception.jpg')}
-                  alt={t.about.imageAlt}
-                  width={1000}
-                  height={750}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+          {settings.showOfficeImage && (
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#0B1A30]/30 bg-[#FFFFFF] p-2 shadow-2xl shadow-black/45">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+                  <img
+                    src={assetUrl(settings.officeImage || '/images/office-reception.jpg')}
+                    alt={t.about.imageAlt}
+                    width={1000}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
-          <div className="space-y-6 lg:col-span-6">
+          <div className={`space-y-6 ${settings.showOfficeImage ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#0B1A30]/40 bg-[#0B1A30]/10 px-4 py-1.5 text-xs font-semibold text-[#0B1A30]">
               <ShieldCheck className="h-4 w-4" />
               <span>{t.brand.licenseBadge}</span>
