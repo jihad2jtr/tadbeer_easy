@@ -52,7 +52,7 @@ export function getDefaultSettings(): OfficeSettings {
     workingHours: { ...SITE_CONFIG.contact.workingHours },
     showWorkersPage: true,
     showOfficeImage: false,
-    showContactForm: true,
+    showContactForm: false,
     officeImage: '/images/office-reception.jpg',
     instagram: SITE_CONFIG.social.instagram,
     facebook: SITE_CONFIG.social.facebook,
