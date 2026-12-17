@@ -21,7 +21,8 @@ export function WorkersPage() {
   const { workers, settings } = useDatabase();
   const [searchParams, setSearchParams] = useSearchParams();
   const isPreview = SITE_CONFIG.features.workerProfilesMode === 'preview';
-  const hasAnyWorkers = workers.length > 0;
+  const publishedWorkers = useMemo(() => workers.filter((w) => w.isVisible !== false), [workers]);
+  const hasAnyWorkers = publishedWorkers.length > 0;
   const whatsappUrl = getGeneralContactUrl(lang, settings.phoneDisplay);
 
   const [query, setQuery] = useState(() => searchParams.get('q') || '');
@@ -55,7 +56,7 @@ export function WorkersPage() {
   const filteredWorkers = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    const list = workers.filter((w) => {
+    const list = publishedWorkers.filter((w) => {
       if (q) {
         const match =
           w.code.toLowerCase().includes(q) ||
@@ -97,7 +98,7 @@ export function WorkersPage() {
     }
 
     return list;
-  }, [workers, query, nationality, specialty, language, availability, experienceRange, ageRange, sortBy]);
+  }, [publishedWorkers, query, nationality, specialty, language, availability, experienceRange, ageRange, sortBy]);
 
   const visibleWorkers = filteredWorkers.slice(0, visibleCount);
   const canLoadMore = visibleCount < filteredWorkers.length;

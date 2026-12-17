@@ -25,7 +25,7 @@ export function WorkerDetailPage() {
   const isPreview = SITE_CONFIG.features.workerProfilesMode === 'preview';
   const BackArrow = isRTL ? ArrowRight : ArrowLeft;
 
-  const worker = workers.find((w) => w.id === id);
+  const worker = workers.find((w) => w.id === id && w.isVisible !== false);
 
   if (!worker) {
     return (

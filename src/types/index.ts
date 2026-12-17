@@ -25,6 +25,7 @@ export interface WorkerProfile {
   availability: WorkerAvailability;
   image: string;
   summary: LocalizedText;
+  isVisible?: boolean;
   isDemoProfile?: boolean;
 }
 

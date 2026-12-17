@@ -24,8 +24,9 @@ export function HomePage() {
   const shouldReduceMotion = useReducedMotion();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
   const whatsappUrl = getGeneralContactUrl(lang, settings.phoneDisplay);
-  const featuredWorkers = workers.slice(0, 3);
-  const hasWorkers = workers.length > 0;
+  const visibleWorkers = workers.filter((w) => w.isVisible !== false);
+  const featuredWorkers = visibleWorkers.slice(0, 3);
+  const hasWorkers = visibleWorkers.length > 0;
 
   const packages = [
     {
@@ -422,7 +423,7 @@ export function HomePage() {
 
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {NATIONALITY_OPTIONS.map((nat) => {
-                const count = workers.filter((w) => w.nationalityKey === nat.key).length;
+                const count = visibleWorkers.filter((w) => w.nationalityKey === nat.key).length;
                 return (
                   <Link
                     key={nat.key}

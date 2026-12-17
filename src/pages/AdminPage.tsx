@@ -62,6 +62,7 @@ interface WorkerFormState {
   image: string;
   summaryAr: string;
   summaryEn: string;
+  isVisible: boolean;
   isDemoProfile: boolean;
 }
 
@@ -82,6 +83,7 @@ function emptyWorkerForm(nextIndex: number): WorkerFormState {
     image: PRESET_IMAGES[0],
     summaryAr: '',
     summaryEn: '',
+    isVisible: true,
     isDemoProfile: false,
   };
 }
@@ -152,6 +154,7 @@ export function AdminPage() {
       image: w.image,
       summaryAr: w.summary.ar,
       summaryEn: w.summary.en,
+      isVisible: w.isVisible !== false,
       isDemoProfile: Boolean(w.isDemoProfile),
     });
     setModalOpen(true);
@@ -239,6 +242,7 @@ export function AdminPage() {
         ar: form.summaryAr.trim() || form.summaryEn.trim(),
         en: form.summaryEn.trim() || form.summaryAr.trim(),
       },
+      isVisible: form.isVisible,
       isDemoProfile: form.isDemoProfile,
     };
 
@@ -557,8 +561,9 @@ export function AdminPage() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {workers.map((w) => {
                   const isAvailable = w.availability === 'available';
+                  const isShown = w.isVisible !== false;
                   return (
-                    <div key={w.id} className="surface-card flex flex-col gap-3 rounded-2xl p-4">
+                    <div key={w.id} className={`surface-card flex flex-col gap-3 rounded-2xl p-4 ${!isShown ? 'opacity-70' : ''}`}>
                       <div className="flex items-start gap-3">
                         <img
                           src={w.image}
@@ -566,7 +571,14 @@ export function AdminPage() {
                           className="h-16 w-16 shrink-0 rounded-xl border border-[#0B1A30]/12 object-cover object-top"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-[#1B3660]">{w.name[lang]}</p>
+                          <div className="flex items-center gap-2">
+                            <p className="truncate text-sm font-semibold text-[#1B3660]">{w.name[lang]}</p>
+                            {!isShown && (
+                              <span className="shrink-0 rounded-full border border-[#64748B]/30 bg-[#EAF1FA] px-2 py-0.5 text-[10px] font-semibold text-[#64748B]">
+                                {isAr ? 'مخفي' : 'Hidden'}
+                              </span>
+                            )}
+                          </div>
                           <p className="text-xs text-[#64748B]">
                             {w.code} · {w.specialtyLabel[lang]}
                           </p>
@@ -592,6 +604,26 @@ export function AdminPage() {
                         </button>
 
                         <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              updateWorker(w.id, { isVisible: !isShown });
+                              showToast(
+                                !isShown
+                                  ? isAr ? 'تم إظهار الإعلان في الموقع.' : 'Listing is now visible.'
+                                  : isAr ? 'تم إخفاء الإعلان من الموقع.' : 'Listing is now hidden.'
+                              );
+                            }}
+                            className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-[11px] font-semibold cursor-pointer ${
+                              isShown
+                                ? 'border-[#17805A]/30 bg-[#17805A]/10 text-[#17805A]'
+                                : 'border-[#64748B]/30 bg-[#F6F9FC] text-[#64748B]'
+                            }`}
+                            title={isShown ? (isAr ? 'إخفاء الإعلان' : 'Hide listing') : isAr ? 'إظهار الإعلان' : 'Show listing'}
+                          >
+                            {isShown ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                            <span>{isShown ? (isAr ? 'ظاهر' : 'Visible') : isAr ? 'مخفي' : 'Hidden'}</span>
+                          </button>
                           <button
                             type="button"
                             onClick={() => openEditWorker(w)}
@@ -1084,6 +1116,40 @@ export function AdminPage() {
                     className={inputClass}
                   />
                 </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-[#D4E5F2] bg-[#F6F9FC] p-3.5">
+                <div>
+                  <p className="text-xs font-semibold text-[#0B1A30]">
+                    {isAr ? 'إظهار الإعلان في الموقع' : 'Show Listing on Site'}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#64748B]">
+                    {isAr
+                      ? 'يمكنك إظهار أو إخفاء إعلان العاملة عن الزوار في أي وقت.'
+                      : 'Show or hide this worker listing from website visitors anytime.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={form.isVisible}
+                  onClick={() => setForm((p) => ({ ...p, isVisible: !p.isVisible }))}
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                    form.isVisible ? 'bg-[#17805A]' : 'bg-[#CBD5E1]'
+                  }`}
+                >
+                  <span
+                    className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
+                      form.isVisible
+                        ? isAr
+                          ? '-translate-x-6'
+                          : 'translate-x-6'
+                        : isAr
+                          ? '-translate-x-1'
+                          : 'translate-x-1'
+                    }`}
+                  />
+                </button>
               </div>
 
               <div className="flex items-center justify-end gap-3 border-t border-[#0B1A30]/12 pt-4">
